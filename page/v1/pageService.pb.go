@@ -25,7 +25,7 @@ var File_page_v1_pageService_proto protoreflect.FileDescriptor
 
 const file_page_v1_pageService_proto_rawDesc = "" +
 	"\n" +
-	"\x19page/v1/pageService.proto\x12\apage.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x15page/v1/app_cms.proto\x1a\x12page/v1/page.proto2\xd9\x05\n" +
+	"\x19page/v1/pageService.proto\x12\apage.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x14page/v1/appCms.proto\x1a\x12page/v1/page.proto2\xd9\x05\n" +
 	"\vPageService\x12O\n" +
 	"\tGetAppCMS\x12\x19.page.v1.GetAppCMSRequest\x1a\x0f.page.v1.AppCMS\"\x16\x82\xd3\xe4\x93\x02\x10\x12\x0e/api/v1/appcms\x12X\n" +
 	"\fUpdateAppCMS\x12\x1c.page.v1.UpdateAppCMSRequest\x1a\x0f.page.v1.AppCMS\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\x1a\x0e/api/v1/appcms\x12M\n" +
@@ -82,7 +82,7 @@ func file_page_v1_pageService_proto_init() {
 	if File_page_v1_pageService_proto != nil {
 		return
 	}
-	file_page_v1_app_cms_proto_init()
+	file_page_v1_appCms_proto_init()
 	file_page_v1_page_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

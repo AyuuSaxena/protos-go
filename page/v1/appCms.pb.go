@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.36.0
-// source: page/v1/app_cms.proto
+// source: page/v1/appCms.proto
 
 package page
 
@@ -22,21 +22,31 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// BrandConfig defines branding assets.
+// BrandConfig defines branding assets for a tenant site.
 type BrandConfig struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	BrandId       string                 `protobuf:"bytes,1,opt,name=brand_id,json=brandId,proto3" json:"brand_id,omitempty"`
-	BrandName     string                 `protobuf:"bytes,2,opt,name=brand_name,json=brandName,proto3" json:"brand_name,omitempty"`
-	LogoUrl       string                 `protobuf:"bytes,3,opt,name=logo_url,json=logoUrl,proto3" json:"logo_url,omitempty"`
-	FaviconUrl    string                 `protobuf:"bytes,4,opt,name=favicon_url,json=faviconUrl,proto3" json:"favicon_url,omitempty"`
-	SplashUrl     string                 `protobuf:"bytes,5,opt,name=splash_url,json=splashUrl,proto3" json:"splash_url,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Brand unique identifier
+	// @gotags: `json:"brandId,omitempty" bson:"brandId,omitempty"`
+	BrandId string `protobuf:"bytes,1,opt,name=brand_id,json=brandId,proto3" json:"brandId,omitempty" bson:"brandId,omitempty"`
+	// Human-readable brand name
+	// @gotags: `json:"brandName,omitempty" bson:"brandName,omitempty"`
+	BrandName string `protobuf:"bytes,2,opt,name=brand_name,json=brandName,proto3" json:"brandName,omitempty" bson:"brandName,omitempty"`
+	// CDN URL for the primary logo asset
+	// @gotags: `json:"logoUrl,omitempty" bson:"logoUrl,omitempty"`
+	LogoUrl string `protobuf:"bytes,3,opt,name=logo_url,json=logoUrl,proto3" json:"logoUrl,omitempty" bson:"logoUrl,omitempty"`
+	// CDN URL for the browser favicon
+	// @gotags: `json:"faviconUrl,omitempty" bson:"faviconUrl,omitempty"`
+	FaviconUrl string `protobuf:"bytes,4,opt,name=favicon_url,json=faviconUrl,proto3" json:"faviconUrl,omitempty" bson:"faviconUrl,omitempty"`
+	// CDN URL for the app loading splash screen
+	// @gotags: `json:"splashUrl,omitempty" bson:"splashUrl,omitempty"`
+	SplashUrl     string `protobuf:"bytes,5,opt,name=splash_url,json=splashUrl,proto3" json:"splashUrl,omitempty" bson:"splashUrl,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BrandConfig) Reset() {
 	*x = BrandConfig{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[0]
+	mi := &file_page_v1_appCms_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -48,7 +58,7 @@ func (x *BrandConfig) String() string {
 func (*BrandConfig) ProtoMessage() {}
 
 func (x *BrandConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[0]
+	mi := &file_page_v1_appCms_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,7 +71,7 @@ func (x *BrandConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrandConfig.ProtoReflect.Descriptor instead.
 func (*BrandConfig) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{0}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *BrandConfig) GetBrandId() string {
@@ -99,28 +109,52 @@ func (x *BrandConfig) GetSplashUrl() string {
 	return ""
 }
 
-// ThemeConfig defines brand styling tokens and global CSS.
+// ThemeConfig defines brand styling design tokens and global CSS overrides.
 type ThemeConfig struct {
-	state           protoimpl.MessageState  `protogen:"open.v1"`
-	PrimaryColor    string                  `protobuf:"bytes,1,opt,name=primary_color,json=primaryColor,proto3" json:"primary_color,omitempty"`
-	AccentColor     string                  `protobuf:"bytes,2,opt,name=accent_color,json=accentColor,proto3" json:"accent_color,omitempty"`
-	BackgroundColor string                  `protobuf:"bytes,3,opt,name=background_color,json=backgroundColor,proto3" json:"background_color,omitempty"`
-	SurfaceColor    string                  `protobuf:"bytes,4,opt,name=surface_color,json=surfaceColor,proto3" json:"surface_color,omitempty"`
-	TextColor       string                  `protobuf:"bytes,5,opt,name=text_color,json=textColor,proto3" json:"text_color,omitempty"`
-	TextMutedColor  string                  `protobuf:"bytes,6,opt,name=text_muted_color,json=textMutedColor,proto3" json:"text_muted_color,omitempty"`
-	BorderColor     string                  `protobuf:"bytes,7,opt,name=border_color,json=borderColor,proto3" json:"border_color,omitempty"`
-	FontHeading     string                  `protobuf:"bytes,8,opt,name=font_heading,json=fontHeading,proto3" json:"font_heading,omitempty"`
-	FontBody        string                  `protobuf:"bytes,9,opt,name=font_body,json=fontBody,proto3" json:"font_body,omitempty"`
-	Radius          string                  `protobuf:"bytes,10,opt,name=radius,proto3" json:"radius,omitempty"`
-	CustomCss       string                  `protobuf:"bytes,11,opt,name=custom_css,json=customCss,proto3" json:"custom_css,omitempty"`
-	TrayOverrides   map[string]*TrayStyling `protobuf:"bytes,12,rep,name=tray_overrides,json=trayOverrides,proto3" json:"tray_overrides,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // specific styling overrides per tray type
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Primary brand color (hex or CSS var)
+	// @gotags: `json:"primaryColor,omitempty" bson:"primaryColor,omitempty"`
+	PrimaryColor string `protobuf:"bytes,1,opt,name=primary_color,json=primaryColor,proto3" json:"primaryColor,omitempty" bson:"primaryColor,omitempty"`
+	// Accent / call-to-action color
+	// @gotags: `json:"accentColor,omitempty" bson:"accentColor,omitempty"`
+	AccentColor string `protobuf:"bytes,2,opt,name=accent_color,json=accentColor,proto3" json:"accentColor,omitempty" bson:"accentColor,omitempty"`
+	// Page background color
+	// @gotags: `json:"backgroundColor,omitempty" bson:"backgroundColor,omitempty"`
+	BackgroundColor string `protobuf:"bytes,3,opt,name=background_color,json=backgroundColor,proto3" json:"backgroundColor,omitempty" bson:"backgroundColor,omitempty"`
+	// Card / surface color
+	// @gotags: `json:"surfaceColor,omitempty" bson:"surfaceColor,omitempty"`
+	SurfaceColor string `protobuf:"bytes,4,opt,name=surface_color,json=surfaceColor,proto3" json:"surfaceColor,omitempty" bson:"surfaceColor,omitempty"`
+	// Body text color
+	// @gotags: `json:"textColor,omitempty" bson:"textColor,omitempty"`
+	TextColor string `protobuf:"bytes,5,opt,name=text_color,json=textColor,proto3" json:"textColor,omitempty" bson:"textColor,omitempty"`
+	// Muted / secondary text color
+	// @gotags: `json:"textMutedColor,omitempty" bson:"textMutedColor,omitempty"`
+	TextMutedColor string `protobuf:"bytes,6,opt,name=text_muted_color,json=textMutedColor,proto3" json:"textMutedColor,omitempty" bson:"textMutedColor,omitempty"`
+	// Border color
+	// @gotags: `json:"borderColor,omitempty" bson:"borderColor,omitempty"`
+	BorderColor string `protobuf:"bytes,7,opt,name=border_color,json=borderColor,proto3" json:"borderColor,omitempty" bson:"borderColor,omitempty"`
+	// Heading font family
+	// @gotags: `json:"fontHeading,omitempty" bson:"fontHeading,omitempty"`
+	FontHeading string `protobuf:"bytes,8,opt,name=font_heading,json=fontHeading,proto3" json:"fontHeading,omitempty" bson:"fontHeading,omitempty"`
+	// Body font family
+	// @gotags: `json:"fontBody,omitempty" bson:"fontBody,omitempty"`
+	FontBody string `protobuf:"bytes,9,opt,name=font_body,json=fontBody,proto3" json:"fontBody,omitempty" bson:"fontBody,omitempty"`
+	// Global border-radius token
+	// @gotags: `json:"radius,omitempty" bson:"radius,omitempty"`
+	Radius string `protobuf:"bytes,10,opt,name=radius,proto3" json:"radius,omitempty" bson:"radius,omitempty"`
+	// Raw global CSS overrides
+	// @gotags: `json:"customCss,omitempty" bson:"customCss,omitempty"`
+	CustomCss string `protobuf:"bytes,11,opt,name=custom_css,json=customCss,proto3" json:"customCss,omitempty" bson:"customCss,omitempty"`
+	// Per-tray-type styling overrides (keyed by tray type string)
+	// @gotags: `json:"trayOverrides,omitempty" bson:"trayOverrides,omitempty"`
+	TrayOverrides map[string]*TrayStyling `protobuf:"bytes,12,rep,name=tray_overrides,json=trayOverrides,proto3" json:"trayOverrides,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value" bson:"trayOverrides,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ThemeConfig) Reset() {
 	*x = ThemeConfig{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[1]
+	mi := &file_page_v1_appCms_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +166,7 @@ func (x *ThemeConfig) String() string {
 func (*ThemeConfig) ProtoMessage() {}
 
 func (x *ThemeConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[1]
+	mi := &file_page_v1_appCms_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +179,7 @@ func (x *ThemeConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThemeConfig.ProtoReflect.Descriptor instead.
 func (*ThemeConfig) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{1}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ThemeConfig) GetPrimaryColor() string {
@@ -232,22 +266,34 @@ func (x *ThemeConfig) GetTrayOverrides() map[string]*TrayStyling {
 	return nil
 }
 
-// NavItem represents a header or footer navigation link.
+// NavItem represents a single header or footer navigation link.
 type NavItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Label         string                 `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
-	Path          string                 `protobuf:"bytes,3,opt,name=path,proto3" json:"path,omitempty"`
-	Icon          string                 `protobuf:"bytes,4,opt,name=icon,proto3" json:"icon,omitempty"`
-	External      bool                   `protobuf:"varint,5,opt,name=external,proto3" json:"external,omitempty"`
-	Order         int32                  `protobuf:"varint,6,opt,name=order,proto3" json:"order,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unique nav item identifier
+	// @gotags: `json:"id,omitempty" bson:"id,omitempty"`
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"id,omitempty"`
+	// Display label
+	// @gotags: `json:"label,omitempty" bson:"label,omitempty"`
+	Label string `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty" bson:"label,omitempty"`
+	// Internal path or external URL
+	// @gotags: `json:"path,omitempty" bson:"path,omitempty"`
+	Path string `protobuf:"bytes,3,opt,name=path,proto3" json:"path,omitempty" bson:"path,omitempty"`
+	// Optional icon identifier or URL
+	// @gotags: `json:"icon,omitempty" bson:"icon,omitempty"`
+	Icon string `protobuf:"bytes,4,opt,name=icon,proto3" json:"icon,omitempty" bson:"icon,omitempty"`
+	// true = opens in a new tab / external target
+	// @gotags: `json:"external,omitempty" bson:"external,omitempty"`
+	External bool `protobuf:"varint,5,opt,name=external,proto3" json:"external,omitempty" bson:"external,omitempty"`
+	// Display order within the nav group
+	// @gotags: `json:"order,omitempty" bson:"order,omitempty"`
+	Order         int32 `protobuf:"varint,6,opt,name=order,proto3" json:"order,omitempty" bson:"order,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NavItem) Reset() {
 	*x = NavItem{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[2]
+	mi := &file_page_v1_appCms_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -259,7 +305,7 @@ func (x *NavItem) String() string {
 func (*NavItem) ProtoMessage() {}
 
 func (x *NavItem) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[2]
+	mi := &file_page_v1_appCms_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -272,7 +318,7 @@ func (x *NavItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavItem.ProtoReflect.Descriptor instead.
 func (*NavItem) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{2}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *NavItem) GetId() string {
@@ -317,18 +363,22 @@ func (x *NavItem) GetOrder() int32 {
 	return 0
 }
 
-// NavigationConfig holds global navigation definitions.
+// NavigationConfig holds global header and footer navigation definitions.
 type NavigationConfig struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	HeaderLinks   []*NavItem             `protobuf:"bytes,1,rep,name=header_links,json=headerLinks,proto3" json:"header_links,omitempty"`
-	FooterLinks   []*NavItem             `protobuf:"bytes,2,rep,name=footer_links,json=footerLinks,proto3" json:"footer_links,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Ordered list of header navigation links
+	// @gotags: `json:"headerLinks,omitempty" bson:"headerLinks,omitempty"`
+	HeaderLinks []*NavItem `protobuf:"bytes,1,rep,name=header_links,json=headerLinks,proto3" json:"headerLinks,omitempty" bson:"headerLinks,omitempty"`
+	// Ordered list of footer navigation links
+	// @gotags: `json:"footerLinks,omitempty" bson:"footerLinks,omitempty"`
+	FooterLinks   []*NavItem `protobuf:"bytes,2,rep,name=footer_links,json=footerLinks,proto3" json:"footerLinks,omitempty" bson:"footerLinks,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NavigationConfig) Reset() {
 	*x = NavigationConfig{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[3]
+	mi := &file_page_v1_appCms_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -340,7 +390,7 @@ func (x *NavigationConfig) String() string {
 func (*NavigationConfig) ProtoMessage() {}
 
 func (x *NavigationConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[3]
+	mi := &file_page_v1_appCms_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -353,7 +403,7 @@ func (x *NavigationConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NavigationConfig.ProtoReflect.Descriptor instead.
 func (*NavigationConfig) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{3}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *NavigationConfig) GetHeaderLinks() []*NavItem {
@@ -370,23 +420,38 @@ func (x *NavigationConfig) GetFooterLinks() []*NavItem {
 	return nil
 }
 
-// AppCMS holds all global application settings, brand styling, feature toggles, and dynamic labels for a tenant site.
+// AppCMS holds all global application settings, brand styling, feature toggles,
+// and dynamic labels for a tenant site.
 type AppCMS struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Site           string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	Brand          *BrandConfig           `protobuf:"bytes,2,opt,name=brand,proto3" json:"brand,omitempty"`
-	Theme          *ThemeConfig           `protobuf:"bytes,3,opt,name=theme,proto3" json:"theme,omitempty"`
-	FeatureToggles map[string]bool        `protobuf:"bytes,4,rep,name=feature_toggles,json=featureToggles,proto3" json:"feature_toggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	Labels         map[string]string      `protobuf:"bytes,5,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Navigation     *NavigationConfig      `protobuf:"bytes,6,opt,name=navigation,proto3" json:"navigation,omitempty"`
-	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `json:"site,omitempty" bson:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty" bson:"site,omitempty"`
+	// Brand assets and identity configuration
+	// @gotags: `json:"brand,omitempty" bson:"brand,omitempty"`
+	Brand *BrandConfig `protobuf:"bytes,2,opt,name=brand,proto3" json:"brand,omitempty" bson:"brand,omitempty"`
+	// Visual design tokens and CSS overrides
+	// @gotags: `json:"theme,omitempty" bson:"theme,omitempty"`
+	Theme *ThemeConfig `protobuf:"bytes,3,opt,name=theme,proto3" json:"theme,omitempty" bson:"theme,omitempty"`
+	// Global feature toggles (e.g. "enable_live_preview", "show_age_gate")
+	// @gotags: `json:"featureToggles,omitempty" bson:"featureToggles,omitempty"`
+	FeatureToggles map[string]bool `protobuf:"bytes,4,rep,name=feature_toggles,json=featureToggles,proto3" json:"featureToggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value" bson:"featureToggles,omitempty"`
+	// Localized UI labels (e.g. "browse_all_label", "login_cta")
+	// @gotags: `json:"labels,omitempty" bson:"labels,omitempty"`
+	Labels map[string]string `protobuf:"bytes,5,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value" bson:"labels,omitempty"`
+	// Global navigation structure
+	// @gotags: `json:"navigation,omitempty" bson:"navigation,omitempty"`
+	Navigation *NavigationConfig `protobuf:"bytes,6,opt,name=navigation,proto3" json:"navigation,omitempty" bson:"navigation,omitempty"`
+	// Record last-updated timestamp
+	// @gotags: `json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AppCMS) Reset() {
 	*x = AppCMS{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[4]
+	mi := &file_page_v1_appCms_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -398,7 +463,7 @@ func (x *AppCMS) String() string {
 func (*AppCMS) ProtoMessage() {}
 
 func (x *AppCMS) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[4]
+	mi := &file_page_v1_appCms_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -411,7 +476,7 @@ func (x *AppCMS) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppCMS.ProtoReflect.Descriptor instead.
 func (*AppCMS) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{4}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *AppCMS) GetSite() string {
@@ -463,17 +528,19 @@ func (x *AppCMS) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-// AppCMS Requests
+// GetAppCMSRequest retrieves the AppCMS configuration for a site.
 type GetAppCMSRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `form:"site" json:"site,omitempty"`
+	Site          string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty" form:"site"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetAppCMSRequest) Reset() {
 	*x = GetAppCMSRequest{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[5]
+	mi := &file_page_v1_appCms_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -485,7 +552,7 @@ func (x *GetAppCMSRequest) String() string {
 func (*GetAppCMSRequest) ProtoMessage() {}
 
 func (x *GetAppCMSRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[5]
+	mi := &file_page_v1_appCms_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -498,7 +565,7 @@ func (x *GetAppCMSRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAppCMSRequest.ProtoReflect.Descriptor instead.
 func (*GetAppCMSRequest) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{5}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetAppCMSRequest) GetSite() string {
@@ -508,17 +575,22 @@ func (x *GetAppCMSRequest) GetSite() string {
 	return ""
 }
 
+// UpdateAppCMSRequest replaces the AppCMS configuration for a site.
 type UpdateAppCMSRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	AppCms        *AppCMS                `protobuf:"bytes,2,opt,name=app_cms,json=appCms,proto3" json:"app_cms,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `json:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	// Updated AppCMS payload
+	// @gotags: `json:"appCms,omitempty"`
+	AppCms        *AppCMS `protobuf:"bytes,2,opt,name=app_cms,json=appCms,proto3" json:"appCms,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdateAppCMSRequest) Reset() {
 	*x = UpdateAppCMSRequest{}
-	mi := &file_page_v1_app_cms_proto_msgTypes[6]
+	mi := &file_page_v1_appCms_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -530,7 +602,7 @@ func (x *UpdateAppCMSRequest) String() string {
 func (*UpdateAppCMSRequest) ProtoMessage() {}
 
 func (x *UpdateAppCMSRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_app_cms_proto_msgTypes[6]
+	mi := &file_page_v1_appCms_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -543,7 +615,7 @@ func (x *UpdateAppCMSRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAppCMSRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAppCMSRequest) Descriptor() ([]byte, []int) {
-	return file_page_v1_app_cms_proto_rawDescGZIP(), []int{6}
+	return file_page_v1_appCms_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *UpdateAppCMSRequest) GetSite() string {
@@ -560,11 +632,11 @@ func (x *UpdateAppCMSRequest) GetAppCms() *AppCMS {
 	return nil
 }
 
-var File_page_v1_app_cms_proto protoreflect.FileDescriptor
+var File_page_v1_appCms_proto protoreflect.FileDescriptor
 
-const file_page_v1_app_cms_proto_rawDesc = "" +
+const file_page_v1_appCms_proto_rawDesc = "" +
 	"\n" +
-	"\x15page/v1/app_cms.proto\x12\apage.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12page/v1/tray.proto\"\xa2\x01\n" +
+	"\x14page/v1/appCms.proto\x12\apage.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12page/v1/tray.proto\"\xa2\x01\n" +
 	"\vBrandConfig\x12\x19\n" +
 	"\bbrand_id\x18\x01 \x01(\tR\abrandId\x12\x1d\n" +
 	"\n" +
@@ -627,19 +699,19 @@ const file_page_v1_app_cms_proto_rawDesc = "" +
 	"\aapp_cms\x18\x02 \x01(\v2\x0f.page.v1.AppCMSR\x06appCmsB.Z,github.com/AyuuSaxena/protos-go/page/v1;pageb\x06proto3"
 
 var (
-	file_page_v1_app_cms_proto_rawDescOnce sync.Once
-	file_page_v1_app_cms_proto_rawDescData []byte
+	file_page_v1_appCms_proto_rawDescOnce sync.Once
+	file_page_v1_appCms_proto_rawDescData []byte
 )
 
-func file_page_v1_app_cms_proto_rawDescGZIP() []byte {
-	file_page_v1_app_cms_proto_rawDescOnce.Do(func() {
-		file_page_v1_app_cms_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_page_v1_app_cms_proto_rawDesc), len(file_page_v1_app_cms_proto_rawDesc)))
+func file_page_v1_appCms_proto_rawDescGZIP() []byte {
+	file_page_v1_appCms_proto_rawDescOnce.Do(func() {
+		file_page_v1_appCms_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_page_v1_appCms_proto_rawDesc), len(file_page_v1_appCms_proto_rawDesc)))
 	})
-	return file_page_v1_app_cms_proto_rawDescData
+	return file_page_v1_appCms_proto_rawDescData
 }
 
-var file_page_v1_app_cms_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_page_v1_app_cms_proto_goTypes = []any{
+var file_page_v1_appCms_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_page_v1_appCms_proto_goTypes = []any{
 	(*BrandConfig)(nil),           // 0: page.v1.BrandConfig
 	(*ThemeConfig)(nil),           // 1: page.v1.ThemeConfig
 	(*NavItem)(nil),               // 2: page.v1.NavItem
@@ -653,7 +725,7 @@ var file_page_v1_app_cms_proto_goTypes = []any{
 	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
 	(*TrayStyling)(nil),           // 11: page.v1.TrayStyling
 }
-var file_page_v1_app_cms_proto_depIdxs = []int32{
+var file_page_v1_appCms_proto_depIdxs = []int32{
 	7,  // 0: page.v1.ThemeConfig.tray_overrides:type_name -> page.v1.ThemeConfig.TrayOverridesEntry
 	2,  // 1: page.v1.NavigationConfig.header_links:type_name -> page.v1.NavItem
 	2,  // 2: page.v1.NavigationConfig.footer_links:type_name -> page.v1.NavItem
@@ -672,9 +744,9 @@ var file_page_v1_app_cms_proto_depIdxs = []int32{
 	0,  // [0:11] is the sub-list for field type_name
 }
 
-func init() { file_page_v1_app_cms_proto_init() }
-func file_page_v1_app_cms_proto_init() {
-	if File_page_v1_app_cms_proto != nil {
+func init() { file_page_v1_appCms_proto_init() }
+func file_page_v1_appCms_proto_init() {
+	if File_page_v1_appCms_proto != nil {
 		return
 	}
 	file_page_v1_tray_proto_init()
@@ -682,17 +754,17 @@ func file_page_v1_app_cms_proto_init() {
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_page_v1_app_cms_proto_rawDesc), len(file_page_v1_app_cms_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_page_v1_appCms_proto_rawDesc), len(file_page_v1_appCms_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_page_v1_app_cms_proto_goTypes,
-		DependencyIndexes: file_page_v1_app_cms_proto_depIdxs,
-		MessageInfos:      file_page_v1_app_cms_proto_msgTypes,
+		GoTypes:           file_page_v1_appCms_proto_goTypes,
+		DependencyIndexes: file_page_v1_appCms_proto_depIdxs,
+		MessageInfos:      file_page_v1_appCms_proto_msgTypes,
 	}.Build()
-	File_page_v1_app_cms_proto = out.File
-	file_page_v1_app_cms_proto_goTypes = nil
-	file_page_v1_app_cms_proto_depIdxs = nil
+	File_page_v1_appCms_proto = out.File
+	file_page_v1_appCms_proto_goTypes = nil
+	file_page_v1_appCms_proto_depIdxs = nil
 }

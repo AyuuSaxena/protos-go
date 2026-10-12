@@ -23,12 +23,22 @@ const (
 
 // SEOConfig defines search engine and social graph tags for pages and templates.
 type SEOConfig struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
-	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
-	Keywords      string                 `protobuf:"bytes,3,opt,name=keywords,proto3" json:"keywords,omitempty"`
-	OgImage       string                 `protobuf:"bytes,4,opt,name=og_image,json=ogImage,proto3" json:"og_image,omitempty"`
-	Canonical     string                 `protobuf:"bytes,5,opt,name=canonical,proto3" json:"canonical,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Page title for <title> and og:title
+	// @gotags: `json:"title,omitempty" bson:"title,omitempty"`
+	Title string `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
+	// Meta description for search snippets and og:description
+	// @gotags: `json:"description,omitempty" bson:"description,omitempty"`
+	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty" bson:"description,omitempty"`
+	// Comma-separated keywords for <meta name="keywords">
+	// @gotags: `json:"keywords,omitempty" bson:"keywords,omitempty"`
+	Keywords string `protobuf:"bytes,3,opt,name=keywords,proto3" json:"keywords,omitempty" bson:"keywords,omitempty"`
+	// Open Graph image URL for social sharing previews
+	// @gotags: `json:"ogImage,omitempty" bson:"ogImage,omitempty"`
+	OgImage string `protobuf:"bytes,4,opt,name=og_image,json=ogImage,proto3" json:"ogImage,omitempty" bson:"ogImage,omitempty"`
+	// Canonical URL to prevent duplicate-content indexing
+	// @gotags: `json:"canonical,omitempty" bson:"canonical,omitempty"`
+	Canonical     string `protobuf:"bytes,5,opt,name=canonical,proto3" json:"canonical,omitempty" bson:"canonical,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

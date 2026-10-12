@@ -23,21 +23,45 @@ const (
 )
 
 // PageConfig represents both live pages and reusable template blueprints.
+// Templates are identified by is_template = true; they share the same entity and collection.
 type PageConfig struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Site          string                 `protobuf:"bytes,2,opt,name=site,proto3" json:"site,omitempty"`
-	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	Category      string                 `protobuf:"bytes,5,opt,name=category,proto3" json:"category,omitempty"`                       // "home", "landing", "catalog", "detail"
-	TemplateId    string                 `protobuf:"bytes,6,opt,name=template_id,json=templateId,proto3" json:"template_id,omitempty"` // Reference to source template if instantiated
-	Status        string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`                           // "draft", "published", "archived"
-	Seo           *SEOConfig             `protobuf:"bytes,8,opt,name=seo,proto3" json:"seo,omitempty"`
-	Sections      []*SectionConfig       `protobuf:"bytes,9,rep,name=sections,proto3" json:"sections,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	IsTemplate    bool                   `protobuf:"varint,12,opt,name=is_template,json=isTemplate,proto3" json:"is_template,omitempty"` // true = template blueprint, false = live site page
-	Modules       []*ModuleConfig        `protobuf:"bytes,13,rep,name=modules,proto3" json:"modules,omitempty"`                          // Module-wise layout for web-app mapping
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unique page identifier (UUID)
+	// @gotags: `json:"id,omitempty" bson:"id,omitempty"`
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"id,omitempty"`
+	// Dynamic site/tenant key (e.g. retrogames)
+	// @gotags: `json:"site,omitempty" bson:"site,omitempty"`
+	Site string `protobuf:"bytes,2,opt,name=site,proto3" json:"site,omitempty" bson:"site,omitempty"`
+	// Display title
+	// @gotags: `json:"title,omitempty" bson:"title,omitempty"`
+	Title string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
+	// Page description
+	// @gotags: `json:"description,omitempty" bson:"description,omitempty"`
+	Description string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty" bson:"description,omitempty"`
+	// Page category ("home", "landing", "catalog", "detail")
+	// @gotags: `json:"category,omitempty" bson:"category,omitempty"`
+	Category string `protobuf:"bytes,5,opt,name=category,proto3" json:"category,omitempty" bson:"category,omitempty"`
+	// Reference to the source template this page was instantiated from
+	// @gotags: `json:"templateId,omitempty" bson:"templateId,omitempty"`
+	TemplateId string `protobuf:"bytes,6,opt,name=template_id,json=templateId,proto3" json:"templateId,omitempty" bson:"templateId,omitempty"`
+	// Lifecycle status ("draft", "published", "archived")
+	// @gotags: `json:"status,omitempty" bson:"status,omitempty"`
+	Status string `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty" bson:"status,omitempty"`
+	// SEO and social graph metadata
+	// @gotags: `json:"seo,omitempty" bson:"seo,omitempty"`
+	Seo *SEOConfig `protobuf:"bytes,8,opt,name=seo,proto3" json:"seo,omitempty" bson:"seo,omitempty"`
+	// Ordered list of modules defining the page layout
+	// @gotags: `json:"modules,omitempty" bson:"modules,omitempty"`
+	Modules []*ModuleConfig `protobuf:"bytes,9,rep,name=modules,proto3" json:"modules,omitempty" bson:"modules,omitempty"`
+	// Record creation timestamp
+	// @gotags: `json:"createdAt,omitempty" bson:"createdAt,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"createdAt,omitempty" bson:"createdAt,omitempty"`
+	// Record last-updated timestamp
+	// @gotags: `json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+	// true = template blueprint; false = live site page
+	// @gotags: `json:"isTemplate,omitempty" bson:"isTemplate,omitempty"`
+	IsTemplate    bool `protobuf:"varint,12,opt,name=is_template,json=isTemplate,proto3" json:"isTemplate,omitempty" bson:"isTemplate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -128,9 +152,9 @@ func (x *PageConfig) GetSeo() *SEOConfig {
 	return nil
 }
 
-func (x *PageConfig) GetSections() []*SectionConfig {
+func (x *PageConfig) GetModules() []*ModuleConfig {
 	if x != nil {
-		return x.Sections
+		return x.Modules
 	}
 	return nil
 }
@@ -156,17 +180,12 @@ func (x *PageConfig) GetIsTemplate() bool {
 	return false
 }
 
-func (x *PageConfig) GetModules() []*ModuleConfig {
-	if x != nil {
-		return x.Modules
-	}
-	return nil
-}
-
-// Page Requests / Responses
+// GetPageRequest retrieves the default (home) page for a site.
 type GetPageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `form:"site" json:"site,omitempty"`
+	Site          string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty" form:"site"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -208,10 +227,14 @@ func (x *GetPageRequest) GetSite() string {
 	return ""
 }
 
+// GetPageByIDRequest retrieves a specific page or template by its ID.
 type GetPageByIDRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `form:"site" json:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty" form:"site"`
+	// Page unique identifier
+	Id            string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -260,10 +283,15 @@ func (x *GetPageByIDRequest) GetId() string {
 	return ""
 }
 
+// ListPagesRequest lists pages or templates for a site.
 type ListPagesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	IsTemplate    *bool                  `protobuf:"varint,2,opt,name=is_template,json=isTemplate,proto3,oneof" json:"is_template,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `form:"site" json:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty" form:"site"`
+	// Optional filter: true = list templates only; false = list live pages only; omit = list all
+	// @gotags: `form:"isTemplate" json:"isTemplate,omitempty"`
+	IsTemplate    *bool `protobuf:"varint,2,opt,name=is_template,json=isTemplate,proto3,oneof" json:"isTemplate,omitempty" form:"isTemplate"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -312,61 +340,22 @@ func (x *ListPagesRequest) GetIsTemplate() bool {
 	return false
 }
 
-type ListPagesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Pages         []*PageConfig          `protobuf:"bytes,1,rep,name=pages,proto3" json:"pages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListPagesResponse) Reset() {
-	*x = ListPagesResponse{}
-	mi := &file_page_v1_page_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListPagesResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListPagesResponse) ProtoMessage() {}
-
-func (x *ListPagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_page_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListPagesResponse.ProtoReflect.Descriptor instead.
-func (*ListPagesResponse) Descriptor() ([]byte, []int) {
-	return file_page_v1_page_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *ListPagesResponse) GetPages() []*PageConfig {
-	if x != nil {
-		return x.Pages
-	}
-	return nil
-}
-
+// CreatePageRequest creates a new page or template for a site.
 type CreatePageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	Page          *PageConfig            `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `json:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	// Page payload to persist
+	// @gotags: `json:"page,omitempty"`
+	Page          *PageConfig `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreatePageRequest) Reset() {
 	*x = CreatePageRequest{}
-	mi := &file_page_v1_page_proto_msgTypes[5]
+	mi := &file_page_v1_page_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -378,7 +367,7 @@ func (x *CreatePageRequest) String() string {
 func (*CreatePageRequest) ProtoMessage() {}
 
 func (x *CreatePageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_page_proto_msgTypes[5]
+	mi := &file_page_v1_page_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -391,7 +380,7 @@ func (x *CreatePageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePageRequest.ProtoReflect.Descriptor instead.
 func (*CreatePageRequest) Descriptor() ([]byte, []int) {
-	return file_page_v1_page_proto_rawDescGZIP(), []int{5}
+	return file_page_v1_page_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *CreatePageRequest) GetSite() string {
@@ -408,18 +397,24 @@ func (x *CreatePageRequest) GetPage() *PageConfig {
 	return nil
 }
 
+// UpdatePageRequest replaces an existing page or template.
 type UpdatePageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Page          *PageConfig            `protobuf:"bytes,3,opt,name=page,proto3" json:"page,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `json:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
+	// Page unique identifier
+	Id string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// Updated page payload
+	// @gotags: `json:"page,omitempty"`
+	Page          *PageConfig `protobuf:"bytes,3,opt,name=page,proto3" json:"page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpdatePageRequest) Reset() {
 	*x = UpdatePageRequest{}
-	mi := &file_page_v1_page_proto_msgTypes[6]
+	mi := &file_page_v1_page_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -431,7 +426,7 @@ func (x *UpdatePageRequest) String() string {
 func (*UpdatePageRequest) ProtoMessage() {}
 
 func (x *UpdatePageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_page_proto_msgTypes[6]
+	mi := &file_page_v1_page_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -444,7 +439,7 @@ func (x *UpdatePageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePageRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePageRequest) Descriptor() ([]byte, []int) {
-	return file_page_v1_page_proto_rawDescGZIP(), []int{6}
+	return file_page_v1_page_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *UpdatePageRequest) GetSite() string {
@@ -468,17 +463,21 @@ func (x *UpdatePageRequest) GetPage() *PageConfig {
 	return nil
 }
 
+// DeletePageRequest removes a page or template by site and ID.
 type DeletePageRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Site/tenant identifier
+	// @gotags: `form:"site" json:"site,omitempty"`
+	Site string `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty" form:"site"`
+	// Page unique identifier
+	Id            string `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DeletePageRequest) Reset() {
 	*x = DeletePageRequest{}
-	mi := &file_page_v1_page_proto_msgTypes[7]
+	mi := &file_page_v1_page_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -490,7 +489,7 @@ func (x *DeletePageRequest) String() string {
 func (*DeletePageRequest) ProtoMessage() {}
 
 func (x *DeletePageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_page_v1_page_proto_msgTypes[7]
+	mi := &file_page_v1_page_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -503,7 +502,7 @@ func (x *DeletePageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePageRequest.ProtoReflect.Descriptor instead.
 func (*DeletePageRequest) Descriptor() ([]byte, []int) {
-	return file_page_v1_page_proto_rawDescGZIP(), []int{7}
+	return file_page_v1_page_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DeletePageRequest) GetSite() string {
@@ -520,9 +519,57 @@ func (x *DeletePageRequest) GetId() string {
 	return ""
 }
 
+// ListPagesResponse returns a collection of pages or templates.
+type ListPagesResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Ordered list of matching pages
+	Pages         []*PageConfig `protobuf:"bytes,1,rep,name=pages,proto3" json:"pages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPagesResponse) Reset() {
+	*x = ListPagesResponse{}
+	mi := &file_page_v1_page_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPagesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPagesResponse) ProtoMessage() {}
+
+func (x *ListPagesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_page_v1_page_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPagesResponse.ProtoReflect.Descriptor instead.
+func (*ListPagesResponse) Descriptor() ([]byte, []int) {
+	return file_page_v1_page_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListPagesResponse) GetPages() []*PageConfig {
+	if x != nil {
+		return x.Pages
+	}
+	return nil
+}
+
+// DeletePageResponse confirms a successful deletion.
 type DeletePageResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// true if the page was successfully deleted
+	Success       bool `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -568,7 +615,7 @@ var File_page_v1_page_proto protoreflect.FileDescriptor
 
 const file_page_v1_page_proto_rawDesc = "" +
 	"\n" +
-	"\x12page/v1/page.proto\x12\apage.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12page/v1/tray.proto\x1a\x11page/v1/seo.proto\"\xdf\x03\n" +
+	"\x12page/v1/page.proto\x12\apage.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12page/v1/tray.proto\x1a\x11page/v1/seo.proto\"\xab\x03\n" +
 	"\n" +
 	"PageConfig\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
@@ -579,16 +626,15 @@ const file_page_v1_page_proto_rawDesc = "" +
 	"\vtemplate_id\x18\x06 \x01(\tR\n" +
 	"templateId\x12\x16\n" +
 	"\x06status\x18\a \x01(\tR\x06status\x12$\n" +
-	"\x03seo\x18\b \x01(\v2\x12.page.v1.SEOConfigR\x03seo\x122\n" +
-	"\bsections\x18\t \x03(\v2\x16.page.v1.SectionConfigR\bsections\x129\n" +
+	"\x03seo\x18\b \x01(\v2\x12.page.v1.SEOConfigR\x03seo\x12/\n" +
+	"\amodules\x18\t \x03(\v2\x15.page.v1.ModuleConfigR\amodules\x129\n" +
 	"\n" +
 	"created_at\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1f\n" +
 	"\vis_template\x18\f \x01(\bR\n" +
-	"isTemplate\x12/\n" +
-	"\amodules\x18\r \x03(\v2\x15.page.v1.ModuleConfigR\amodules\"$\n" +
+	"isTemplate\"$\n" +
 	"\x0eGetPageRequest\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\"8\n" +
 	"\x12GetPageByIDRequest\x12\x12\n" +
@@ -598,9 +644,7 @@ const file_page_v1_page_proto_rawDesc = "" +
 	"\x04site\x18\x01 \x01(\tR\x04site\x12$\n" +
 	"\vis_template\x18\x02 \x01(\bH\x00R\n" +
 	"isTemplate\x88\x01\x01B\x0e\n" +
-	"\f_is_template\">\n" +
-	"\x11ListPagesResponse\x12)\n" +
-	"\x05pages\x18\x01 \x03(\v2\x13.page.v1.PageConfigR\x05pages\"P\n" +
+	"\f_is_template\"P\n" +
 	"\x11CreatePageRequest\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\x12'\n" +
 	"\x04page\x18\x02 \x01(\v2\x13.page.v1.PageConfigR\x04page\"`\n" +
@@ -610,7 +654,9 @@ const file_page_v1_page_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\v2\x13.page.v1.PageConfigR\x04page\"7\n" +
 	"\x11DeletePageRequest\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\".\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\">\n" +
+	"\x11ListPagesResponse\x12)\n" +
+	"\x05pages\x18\x01 \x03(\v2\x13.page.v1.PageConfigR\x05pages\".\n" +
 	"\x12DeletePageResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccessB.Z,github.com/AyuuSaxena/protos-go/page/v1;pageb\x06proto3"
 
@@ -632,30 +678,28 @@ var file_page_v1_page_proto_goTypes = []any{
 	(*GetPageRequest)(nil),        // 1: page.v1.GetPageRequest
 	(*GetPageByIDRequest)(nil),    // 2: page.v1.GetPageByIDRequest
 	(*ListPagesRequest)(nil),      // 3: page.v1.ListPagesRequest
-	(*ListPagesResponse)(nil),     // 4: page.v1.ListPagesResponse
-	(*CreatePageRequest)(nil),     // 5: page.v1.CreatePageRequest
-	(*UpdatePageRequest)(nil),     // 6: page.v1.UpdatePageRequest
-	(*DeletePageRequest)(nil),     // 7: page.v1.DeletePageRequest
+	(*CreatePageRequest)(nil),     // 4: page.v1.CreatePageRequest
+	(*UpdatePageRequest)(nil),     // 5: page.v1.UpdatePageRequest
+	(*DeletePageRequest)(nil),     // 6: page.v1.DeletePageRequest
+	(*ListPagesResponse)(nil),     // 7: page.v1.ListPagesResponse
 	(*DeletePageResponse)(nil),    // 8: page.v1.DeletePageResponse
 	(*SEOConfig)(nil),             // 9: page.v1.SEOConfig
-	(*SectionConfig)(nil),         // 10: page.v1.SectionConfig
+	(*ModuleConfig)(nil),          // 10: page.v1.ModuleConfig
 	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
-	(*ModuleConfig)(nil),          // 12: page.v1.ModuleConfig
 }
 var file_page_v1_page_proto_depIdxs = []int32{
 	9,  // 0: page.v1.PageConfig.seo:type_name -> page.v1.SEOConfig
-	10, // 1: page.v1.PageConfig.sections:type_name -> page.v1.SectionConfig
+	10, // 1: page.v1.PageConfig.modules:type_name -> page.v1.ModuleConfig
 	11, // 2: page.v1.PageConfig.created_at:type_name -> google.protobuf.Timestamp
 	11, // 3: page.v1.PageConfig.updated_at:type_name -> google.protobuf.Timestamp
-	12, // 4: page.v1.PageConfig.modules:type_name -> page.v1.ModuleConfig
-	0,  // 5: page.v1.ListPagesResponse.pages:type_name -> page.v1.PageConfig
-	0,  // 6: page.v1.CreatePageRequest.page:type_name -> page.v1.PageConfig
-	0,  // 7: page.v1.UpdatePageRequest.page:type_name -> page.v1.PageConfig
-	8,  // [8:8] is the sub-list for method output_type
-	8,  // [8:8] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	0,  // 4: page.v1.CreatePageRequest.page:type_name -> page.v1.PageConfig
+	0,  // 5: page.v1.UpdatePageRequest.page:type_name -> page.v1.PageConfig
+	0,  // 6: page.v1.ListPagesResponse.pages:type_name -> page.v1.PageConfig
+	7,  // [7:7] is the sub-list for method output_type
+	7,  // [7:7] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_page_v1_page_proto_init() }

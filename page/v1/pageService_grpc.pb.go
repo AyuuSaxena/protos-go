@@ -33,17 +33,24 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// PageService provides dual gRPC and REST APIs for AppCMS, dynamic page rendering, and template blueprints.
+// PageService provides dual gRPC and REST APIs for AppCMS global settings,
+// dynamic page rendering, and template blueprint management.
 type PageServiceClient interface {
-	// ── AppCMS Global Settings & Branding ──────────────────────────────────────
+	// GetAppCMS retrieves the global AppCMS configuration for a site.
 	GetAppCMS(ctx context.Context, in *GetAppCMSRequest, opts ...grpc.CallOption) (*AppCMS, error)
+	// UpdateAppCMS replaces the global AppCMS configuration for a site.
 	UpdateAppCMS(ctx context.Context, in *UpdateAppCMSRequest, opts ...grpc.CallOption) (*AppCMS, error)
-	// ── Page & Template Management ─────────────────────────────────────────────
+	// GetPage retrieves the default (home) page for a site.
 	GetPage(ctx context.Context, in *GetPageRequest, opts ...grpc.CallOption) (*PageConfig, error)
+	// GetPageByID retrieves a specific page or template by its ID.
 	GetPageByID(ctx context.Context, in *GetPageByIDRequest, opts ...grpc.CallOption) (*PageConfig, error)
+	// ListPages lists all pages or templates for a site.
 	ListPages(ctx context.Context, in *ListPagesRequest, opts ...grpc.CallOption) (*ListPagesResponse, error)
+	// CreatePage creates a new page or template for a site.
 	CreatePage(ctx context.Context, in *CreatePageRequest, opts ...grpc.CallOption) (*PageConfig, error)
+	// UpdatePage replaces an existing page or template.
 	UpdatePage(ctx context.Context, in *UpdatePageRequest, opts ...grpc.CallOption) (*PageConfig, error)
+	// DeletePage removes a page or template by site and ID.
 	DeletePage(ctx context.Context, in *DeletePageRequest, opts ...grpc.CallOption) (*DeletePageResponse, error)
 }
 
@@ -139,17 +146,24 @@ func (c *pageServiceClient) DeletePage(ctx context.Context, in *DeletePageReques
 // All implementations must embed UnimplementedPageServiceServer
 // for forward compatibility.
 //
-// PageService provides dual gRPC and REST APIs for AppCMS, dynamic page rendering, and template blueprints.
+// PageService provides dual gRPC and REST APIs for AppCMS global settings,
+// dynamic page rendering, and template blueprint management.
 type PageServiceServer interface {
-	// ── AppCMS Global Settings & Branding ──────────────────────────────────────
+	// GetAppCMS retrieves the global AppCMS configuration for a site.
 	GetAppCMS(context.Context, *GetAppCMSRequest) (*AppCMS, error)
+	// UpdateAppCMS replaces the global AppCMS configuration for a site.
 	UpdateAppCMS(context.Context, *UpdateAppCMSRequest) (*AppCMS, error)
-	// ── Page & Template Management ─────────────────────────────────────────────
+	// GetPage retrieves the default (home) page for a site.
 	GetPage(context.Context, *GetPageRequest) (*PageConfig, error)
+	// GetPageByID retrieves a specific page or template by its ID.
 	GetPageByID(context.Context, *GetPageByIDRequest) (*PageConfig, error)
+	// ListPages lists all pages or templates for a site.
 	ListPages(context.Context, *ListPagesRequest) (*ListPagesResponse, error)
+	// CreatePage creates a new page or template for a site.
 	CreatePage(context.Context, *CreatePageRequest) (*PageConfig, error)
+	// UpdatePage replaces an existing page or template.
 	UpdatePage(context.Context, *UpdatePageRequest) (*PageConfig, error)
+	// DeletePage removes a page or template by site and ID.
 	DeletePage(context.Context, *DeletePageRequest) (*DeletePageResponse, error)
 	mustEmbedUnimplementedPageServiceServer()
 }

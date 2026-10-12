@@ -71,15 +71,27 @@ func (ContentMode) EnumDescriptor() ([]byte, []int) {
 	return file_page_v1_tray_proto_rawDescGZIP(), []int{0}
 }
 
-// ProgrammaticQuery holds rules for dynamically generating tray items.
+// ProgrammaticQuery holds rules for dynamically generating tray content items.
 type ProgrammaticQuery struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Source        string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`                        // "trending", "featured", "category", "console", "all"
-	ConsoleId     string                 `protobuf:"bytes,2,opt,name=console_id,json=consoleId,proto3" json:"console_id,omitempty"` // e.g. "snes", "nes", "gba", "genesis", "arcade"
-	Genre         string                 `protobuf:"bytes,3,opt,name=genre,proto3" json:"genre,omitempty"`                          // e.g. "action", "platformer", "rpg"
-	SortBy        string                 `protobuf:"bytes,4,opt,name=sort_by,json=sortBy,proto3" json:"sort_by,omitempty"`          // "popular", "newest", "rating", "alphabetical"
-	Limit         int32                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`                         // maximum items to retrieve
-	Tags          []string               `protobuf:"bytes,6,rep,name=tags,proto3" json:"tags,omitempty"`                            // filter tags
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Content source strategy ("trending", "featured", "category", "console", "all")
+	// @gotags: `json:"source,omitempty" bson:"source,omitempty"`
+	Source string `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty" bson:"source,omitempty"`
+	// Console/platform filter (e.g. "snes", "nes", "gba", "genesis", "arcade")
+	// @gotags: `json:"consoleId,omitempty" bson:"consoleId,omitempty"`
+	ConsoleId string `protobuf:"bytes,2,opt,name=console_id,json=consoleId,proto3" json:"consoleId,omitempty" bson:"consoleId,omitempty"`
+	// Genre filter (e.g. "action", "platformer", "rpg")
+	// @gotags: `json:"genre,omitempty" bson:"genre,omitempty"`
+	Genre string `protobuf:"bytes,3,opt,name=genre,proto3" json:"genre,omitempty" bson:"genre,omitempty"`
+	// Sort field ("popular", "newest", "rating", "alphabetical")
+	// @gotags: `json:"sortBy,omitempty" bson:"sortBy,omitempty"`
+	SortBy string `protobuf:"bytes,4,opt,name=sort_by,json=sortBy,proto3" json:"sortBy,omitempty" bson:"sortBy,omitempty"`
+	// Maximum number of items to retrieve
+	// @gotags: `json:"limit,omitempty" bson:"limit,omitempty"`
+	Limit int32 `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty" bson:"limit,omitempty"`
+	// Additional filter tags
+	// @gotags: `json:"tags,omitempty" bson:"tags,omitempty"`
+	Tags          []string `protobuf:"bytes,6,rep,name=tags,proto3" json:"tags,omitempty" bson:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -158,12 +170,18 @@ func (x *ProgrammaticQuery) GetTags() []string {
 
 // TrayContentStrategy determines how a tray gets its content: curated or programmatically generated.
 type TrayContentStrategy struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Mode           ContentMode            `protobuf:"varint,1,opt,name=mode,proto3,enum=page.v1.ContentMode" json:"mode,omitempty"`
-	CuratedItemIds []string               `protobuf:"bytes,2,rep,name=curated_item_ids,json=curatedItemIds,proto3" json:"curated_item_ids,omitempty"` // IDs of games/media manually chosen in CMS
-	Query          *ProgrammaticQuery     `protobuf:"bytes,3,opt,name=query,proto3" json:"query,omitempty"`                                           // parameters for automatic generation
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Content population mode
+	// @gotags: `json:"mode,omitempty" bson:"mode,omitempty"`
+	Mode ContentMode `protobuf:"varint,1,opt,name=mode,proto3,enum=page.v1.ContentMode" json:"mode,omitempty" bson:"mode,omitempty"`
+	// IDs of games/media manually selected in CMS
+	// @gotags: `json:"curatedItemIds,omitempty" bson:"curatedItemIds,omitempty"`
+	CuratedItemIds []string `protobuf:"bytes,2,rep,name=curated_item_ids,json=curatedItemIds,proto3" json:"curatedItemIds,omitempty" bson:"curatedItemIds,omitempty"`
+	// Parameters for automatic content generation
+	// @gotags: `json:"query,omitempty" bson:"query,omitempty"`
+	Query         *ProgrammaticQuery `protobuf:"bytes,3,opt,name=query,proto3" json:"query,omitempty" bson:"query,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TrayContentStrategy) Reset() {
@@ -219,16 +237,30 @@ func (x *TrayContentStrategy) GetQuery() *ProgrammaticQuery {
 
 // TrayStyling controls brand-level and tray-specific CSS alterations.
 type TrayStyling struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	TitleColor      string                 `protobuf:"bytes,1,opt,name=title_color,json=titleColor,proto3" json:"title_color,omitempty"`
-	SubtitleColor   string                 `protobuf:"bytes,2,opt,name=subtitle_color,json=subtitleColor,proto3" json:"subtitle_color,omitempty"`
-	BackgroundColor string                 `protobuf:"bytes,3,opt,name=background_color,json=backgroundColor,proto3" json:"background_color,omitempty"`
-	CardAccentColor string                 `protobuf:"bytes,4,opt,name=card_accent_color,json=cardAccentColor,proto3" json:"card_accent_color,omitempty"`
-	BorderColor     string                 `protobuf:"bytes,5,opt,name=border_color,json=borderColor,proto3" json:"border_color,omitempty"`
-	CustomCss       string                 `protobuf:"bytes,6,opt,name=custom_css,json=customCss,proto3" json:"custom_css,omitempty"`
-	Radius          string                 `protobuf:"bytes,7,opt,name=radius,proto3" json:"radius,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Title text color (hex or CSS var)
+	// @gotags: `json:"titleColor,omitempty" bson:"titleColor,omitempty"`
+	TitleColor string `protobuf:"bytes,1,opt,name=title_color,json=titleColor,proto3" json:"titleColor,omitempty" bson:"titleColor,omitempty"`
+	// Subtitle text color (hex or CSS var)
+	// @gotags: `json:"subtitleColor,omitempty" bson:"subtitleColor,omitempty"`
+	SubtitleColor string `protobuf:"bytes,2,opt,name=subtitle_color,json=subtitleColor,proto3" json:"subtitleColor,omitempty" bson:"subtitleColor,omitempty"`
+	// Tray background color
+	// @gotags: `json:"backgroundColor,omitempty" bson:"backgroundColor,omitempty"`
+	BackgroundColor string `protobuf:"bytes,3,opt,name=background_color,json=backgroundColor,proto3" json:"backgroundColor,omitempty" bson:"backgroundColor,omitempty"`
+	// Card accent color
+	// @gotags: `json:"cardAccentColor,omitempty" bson:"cardAccentColor,omitempty"`
+	CardAccentColor string `protobuf:"bytes,4,opt,name=card_accent_color,json=cardAccentColor,proto3" json:"cardAccentColor,omitempty" bson:"cardAccentColor,omitempty"`
+	// Border color
+	// @gotags: `json:"borderColor,omitempty" bson:"borderColor,omitempty"`
+	BorderColor string `protobuf:"bytes,5,opt,name=border_color,json=borderColor,proto3" json:"borderColor,omitempty" bson:"borderColor,omitempty"`
+	// Raw custom CSS overrides
+	// @gotags: `json:"customCss,omitempty" bson:"customCss,omitempty"`
+	CustomCss string `protobuf:"bytes,6,opt,name=custom_css,json=customCss,proto3" json:"customCss,omitempty" bson:"customCss,omitempty"`
+	// Border radius token
+	// @gotags: `json:"radius,omitempty" bson:"radius,omitempty"`
+	Radius        string `protobuf:"bytes,7,opt,name=radius,proto3" json:"radius,omitempty" bson:"radius,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TrayStyling) Reset() {
@@ -312,20 +344,42 @@ func (x *TrayStyling) GetRadius() string {
 
 // TrayConfig represents an individual visual tray layout and its content strategy.
 type TrayConfig struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title           string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Subtitle        string                 `protobuf:"bytes,3,opt,name=subtitle,proto3" json:"subtitle,omitempty"`
-	Type            string                 `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`                                                                                                                      // "hero", "shelf", "grid", "spotlight", "list", "live"
-	Layout          string                 `protobuf:"bytes,5,opt,name=layout,proto3" json:"layout,omitempty"`                                                                                                                  // "poster", "landscape", "square", "banner"
-	Styling         *TrayStyling           `protobuf:"bytes,6,opt,name=styling,proto3" json:"styling,omitempty"`                                                                                                                // customizable colors/css
-	ContentStrategy *TrayContentStrategy   `protobuf:"bytes,7,opt,name=content_strategy,json=contentStrategy,proto3" json:"content_strategy,omitempty"`                                                                         // curated vs programmatic
-	Labels          map[string]string      `protobuf:"bytes,8,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`                                        // e.g. "browse_all_label", "badge_label"
-	FeatureToggles  map[string]bool        `protobuf:"bytes,9,rep,name=feature_toggles,json=featureToggles,proto3" json:"feature_toggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"` // e.g. "show_arrows", "show_browse_all", "enable_badges"
-	Order           int32                  `protobuf:"varint,10,opt,name=order,proto3" json:"order,omitempty"`
-	ModuleType      string                 `protobuf:"bytes,11,opt,name=module_type,json=moduleType,proto3" json:"module_type,omitempty"` // e.g. "VL Masthead", "VL Highlight Tray", "VL Tray"
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unique tray identifier
+	// @gotags: `json:"id,omitempty" bson:"id,omitempty"`
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"id,omitempty"`
+	// Display title
+	// @gotags: `json:"title,omitempty" bson:"title,omitempty"`
+	Title string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
+	// Display subtitle
+	// @gotags: `json:"subtitle,omitempty" bson:"subtitle,omitempty"`
+	Subtitle string `protobuf:"bytes,3,opt,name=subtitle,proto3" json:"subtitle,omitempty" bson:"subtitle,omitempty"`
+	// Tray type ("hero", "shelf", "grid", "spotlight", "list", "live")
+	// @gotags: `json:"type,omitempty" bson:"type,omitempty"`
+	Type string `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty" bson:"type,omitempty"`
+	// Card layout format ("poster", "landscape", "square", "banner")
+	// @gotags: `json:"layout,omitempty" bson:"layout,omitempty"`
+	Layout string `protobuf:"bytes,5,opt,name=layout,proto3" json:"layout,omitempty" bson:"layout,omitempty"`
+	// Brand and tray-specific CSS customization
+	// @gotags: `json:"styling,omitempty" bson:"styling,omitempty"`
+	Styling *TrayStyling `protobuf:"bytes,6,opt,name=styling,proto3" json:"styling,omitempty" bson:"styling,omitempty"`
+	// Content population strategy (curated vs programmatic)
+	// @gotags: `json:"contentStrategy,omitempty" bson:"contentStrategy,omitempty"`
+	ContentStrategy *TrayContentStrategy `protobuf:"bytes,7,opt,name=content_strategy,json=contentStrategy,proto3" json:"contentStrategy,omitempty" bson:"contentStrategy,omitempty"`
+	// Localized labels (e.g. "browse_all_label", "badge_label")
+	// @gotags: `json:"labels,omitempty" bson:"labels,omitempty"`
+	Labels map[string]string `protobuf:"bytes,8,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value" bson:"labels,omitempty"`
+	// Feature toggles (e.g. "show_arrows", "show_browse_all", "enable_badges")
+	// @gotags: `json:"featureToggles,omitempty" bson:"featureToggles,omitempty"`
+	FeatureToggles map[string]bool `protobuf:"bytes,9,rep,name=feature_toggles,json=featureToggles,proto3" json:"featureToggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value" bson:"featureToggles,omitempty"`
+	// Display order within the parent module
+	// @gotags: `json:"order,omitempty" bson:"order,omitempty"`
+	Order int32 `protobuf:"varint,10,opt,name=order,proto3" json:"order,omitempty" bson:"order,omitempty"`
+	// Module type classification (e.g. "VL Masthead", "VL Highlight Tray", "VL Tray")
+	// @gotags: `json:"moduleType,omitempty" bson:"moduleType,omitempty"`
+	ModuleType    string `protobuf:"bytes,11,opt,name=module_type,json=moduleType,proto3" json:"moduleType,omitempty" bson:"moduleType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TrayConfig) Reset() {
@@ -435,35 +489,39 @@ func (x *TrayConfig) GetModuleType() string {
 	return ""
 }
 
-// SectionConfig groups trays within a layout structure.
-type SectionConfig struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title          string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Layout         string                 `protobuf:"bytes,3,opt,name=layout,proto3" json:"layout,omitempty"` // "full-width", "contained", "split"
-	Trays          []*TrayConfig          `protobuf:"bytes,4,rep,name=trays,proto3" json:"trays,omitempty"`
-	Labels         map[string]string      `protobuf:"bytes,5,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	FeatureToggles map[string]bool        `protobuf:"bytes,6,rep,name=feature_toggles,json=featureToggles,proto3" json:"feature_toggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	Order          int32                  `protobuf:"varint,7,opt,name=order,proto3" json:"order,omitempty"`
-	ModuleType     string                 `protobuf:"bytes,8,opt,name=module_type,json=moduleType,proto3" json:"module_type,omitempty"` // e.g. "VL Masthead", "VL Highlight Tray", "VL Tray"
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+// ContentItem represents a single content piece within a module (e.g. a game, tile, or card).
+type ContentItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unique content identifier
+	// @gotags: `json:"id,omitempty" bson:"id,omitempty"`
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"id,omitempty"`
+	// Display title
+	// @gotags: `json:"title,omitempty" bson:"title,omitempty"`
+	Title string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
+	// Short description or subtitle
+	// @gotags: `json:"description,omitempty" bson:"description,omitempty"`
+	Description string `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty" bson:"description,omitempty"`
+	// Content type classification (e.g. "game", "image", "video")
+	// @gotags: `json:"contentType,omitempty" bson:"contentType,omitempty"`
+	ContentType   string `protobuf:"bytes,4,opt,name=content_type,json=contentType,proto3" json:"contentType,omitempty" bson:"contentType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *SectionConfig) Reset() {
-	*x = SectionConfig{}
+func (x *ContentItem) Reset() {
+	*x = ContentItem{}
 	mi := &file_page_v1_tray_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *SectionConfig) String() string {
+func (x *ContentItem) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*SectionConfig) ProtoMessage() {}
+func (*ContentItem) ProtoMessage() {}
 
-func (x *SectionConfig) ProtoReflect() protoreflect.Message {
+func (x *ContentItem) ProtoReflect() protoreflect.Message {
 	mi := &file_page_v1_tray_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -475,84 +533,80 @@ func (x *SectionConfig) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use SectionConfig.ProtoReflect.Descriptor instead.
-func (*SectionConfig) Descriptor() ([]byte, []int) {
+// Deprecated: Use ContentItem.ProtoReflect.Descriptor instead.
+func (*ContentItem) Descriptor() ([]byte, []int) {
 	return file_page_v1_tray_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *SectionConfig) GetId() string {
+func (x *ContentItem) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *SectionConfig) GetTitle() string {
+func (x *ContentItem) GetTitle() string {
 	if x != nil {
 		return x.Title
 	}
 	return ""
 }
 
-func (x *SectionConfig) GetLayout() string {
+func (x *ContentItem) GetDescription() string {
 	if x != nil {
-		return x.Layout
+		return x.Description
 	}
 	return ""
 }
 
-func (x *SectionConfig) GetTrays() []*TrayConfig {
+func (x *ContentItem) GetContentType() string {
 	if x != nil {
-		return x.Trays
-	}
-	return nil
-}
-
-func (x *SectionConfig) GetLabels() map[string]string {
-	if x != nil {
-		return x.Labels
-	}
-	return nil
-}
-
-func (x *SectionConfig) GetFeatureToggles() map[string]bool {
-	if x != nil {
-		return x.FeatureToggles
-	}
-	return nil
-}
-
-func (x *SectionConfig) GetOrder() int32 {
-	if x != nil {
-		return x.Order
-	}
-	return 0
-}
-
-func (x *SectionConfig) GetModuleType() string {
-	if x != nil {
-		return x.ModuleType
+		return x.ContentType
 	}
 	return ""
 }
 
 // ModuleConfig represents a module-wise block in a page mapped to web-app modules.
 type ModuleConfig struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title           string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Subtitle        string                 `protobuf:"bytes,3,opt,name=subtitle,proto3" json:"subtitle,omitempty"`
-	ModuleType      string                 `protobuf:"bytes,4,opt,name=module_type,json=moduleType,proto3" json:"module_type,omitempty"`                // e.g. "VL Masthead", "VL Highlight Tray", "VL Tray", "VL Live Preview Tray", "VL Footer", "hero", "shelf", "grid", "video_player"
-	Layout          string                 `protobuf:"bytes,5,opt,name=layout,proto3" json:"layout,omitempty"`                                          // "banner", "carousel", "grid", "full-width", "contained"
-	Styling         *TrayStyling           `protobuf:"bytes,6,opt,name=styling,proto3" json:"styling,omitempty"`                                        // CSS / color customization
-	ContentStrategy *TrayContentStrategy   `protobuf:"bytes,7,opt,name=content_strategy,json=contentStrategy,proto3" json:"content_strategy,omitempty"` // Curated vs Programmatic content
-	Trays           []*TrayConfig          `protobuf:"bytes,8,rep,name=trays,proto3" json:"trays,omitempty"`                                            // Optional sub-trays or items
-	Labels          map[string]string      `protobuf:"bytes,9,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	FeatureToggles  map[string]bool        `protobuf:"bytes,10,rep,name=feature_toggles,json=featureToggles,proto3" json:"feature_toggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	Order           int32                  `protobuf:"varint,11,opt,name=order,proto3" json:"order,omitempty"`
-	CustomFields    map[string]string      `protobuf:"bytes,12,rep,name=custom_fields,json=customFields,proto3" json:"custom_fields,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unique module identifier
+	// @gotags: `json:"id,omitempty" bson:"id,omitempty"`
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty" bson:"id,omitempty"`
+	// Display title
+	// @gotags: `json:"title,omitempty" bson:"title,omitempty"`
+	Title string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
+	// Display subtitle
+	// @gotags: `json:"subtitle,omitempty" bson:"subtitle,omitempty"`
+	Subtitle string `protobuf:"bytes,3,opt,name=subtitle,proto3" json:"subtitle,omitempty" bson:"subtitle,omitempty"`
+	// Display order within the parent page
+	// @gotags: `json:"order,omitempty" bson:"order,omitempty"`
+	Order int32 `protobuf:"varint,4,opt,name=order,proto3" json:"order,omitempty" bson:"order,omitempty"`
+	// Module type classification (e.g. "VL Masthead", "VL Highlight Tray", "VL Tray", "VL Live Preview Tray", "VL Footer")
+	// @gotags: `json:"moduleType,omitempty" bson:"moduleType,omitempty"`
+	ModuleType string `protobuf:"bytes,5,opt,name=module_type,json=moduleType,proto3" json:"moduleType,omitempty" bson:"moduleType,omitempty"`
+	// Layout format ("banner", "carousel", "grid", "full-width", "contained")
+	// @gotags: `json:"layout,omitempty" bson:"layout,omitempty"`
+	Layout string `protobuf:"bytes,6,opt,name=layout,proto3" json:"layout,omitempty" bson:"layout,omitempty"`
+	// Brand and module-specific CSS customization
+	// @gotags: `json:"styling,omitempty" bson:"styling,omitempty"`
+	Styling *TrayStyling `protobuf:"bytes,7,opt,name=styling,proto3" json:"styling,omitempty" bson:"styling,omitempty"`
+	// Localized labels
+	// @gotags: `json:"labels,omitempty" bson:"labels,omitempty"`
+	Labels map[string]string `protobuf:"bytes,8,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value" bson:"labels,omitempty"`
+	// Feature toggles
+	// @gotags: `json:"featureToggles,omitempty" bson:"featureToggles,omitempty"`
+	FeatureToggles map[string]bool `protobuf:"bytes,9,rep,name=feature_toggles,json=featureToggles,proto3" json:"featureToggles,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value" bson:"featureToggles,omitempty"`
+	// Arbitrary extension fields for custom integrations
+	// @gotags: `json:"customFields,omitempty" bson:"customFields,omitempty"`
+	CustomFields map[string]string `protobuf:"bytes,10,rep,name=custom_fields,json=customFields,proto3" json:"customFields,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value" bson:"customFields,omitempty"`
+	// Content population strategy (curated vs programmatic)
+	// @gotags: `json:"contentStrategy,omitempty" bson:"contentStrategy,omitempty"`
+	ContentStrategy *TrayContentStrategy `protobuf:"bytes,11,opt,name=content_strategy,json=contentStrategy,proto3" json:"contentStrategy,omitempty" bson:"contentStrategy,omitempty"`
+	// Ordered list of content items within this module
+	// @gotags: `json:"contentItems,omitempty" bson:"contentItems,omitempty"`
+	ContentItems  []*ContentItem `protobuf:"bytes,12,rep,name=content_items,json=contentItems,proto3" json:"contentItems,omitempty" bson:"contentItems,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ModuleConfig) Reset() {
@@ -606,6 +660,13 @@ func (x *ModuleConfig) GetSubtitle() string {
 	return ""
 }
 
+func (x *ModuleConfig) GetOrder() int32 {
+	if x != nil {
+		return x.Order
+	}
+	return 0
+}
+
 func (x *ModuleConfig) GetModuleType() string {
 	if x != nil {
 		return x.ModuleType
@@ -627,20 +688,6 @@ func (x *ModuleConfig) GetStyling() *TrayStyling {
 	return nil
 }
 
-func (x *ModuleConfig) GetContentStrategy() *TrayContentStrategy {
-	if x != nil {
-		return x.ContentStrategy
-	}
-	return nil
-}
-
-func (x *ModuleConfig) GetTrays() []*TrayConfig {
-	if x != nil {
-		return x.Trays
-	}
-	return nil
-}
-
 func (x *ModuleConfig) GetLabels() map[string]string {
 	if x != nil {
 		return x.Labels
@@ -655,16 +702,23 @@ func (x *ModuleConfig) GetFeatureToggles() map[string]bool {
 	return nil
 }
 
-func (x *ModuleConfig) GetOrder() int32 {
-	if x != nil {
-		return x.Order
-	}
-	return 0
-}
-
 func (x *ModuleConfig) GetCustomFields() map[string]string {
 	if x != nil {
 		return x.CustomFields
+	}
+	return nil
+}
+
+func (x *ModuleConfig) GetContentStrategy() *TrayContentStrategy {
+	if x != nil {
+		return x.ContentStrategy
+	}
+	return nil
+}
+
+func (x *ModuleConfig) GetContentItems() []*ContentItem {
+	if x != nil {
+		return x.ContentItems
 	}
 	return nil
 }
@@ -716,38 +770,27 @@ const file_page_v1_tray_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
 	"\x13FeatureTogglesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"\xbe\x03\n" +
-	"\rSectionConfig\x12\x0e\n" +
+	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"x\n" +
+	"\vContentItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12\x16\n" +
-	"\x06layout\x18\x03 \x01(\tR\x06layout\x12)\n" +
-	"\x05trays\x18\x04 \x03(\v2\x13.page.v1.TrayConfigR\x05trays\x12:\n" +
-	"\x06labels\x18\x05 \x03(\v2\".page.v1.SectionConfig.LabelsEntryR\x06labels\x12S\n" +
-	"\x0ffeature_toggles\x18\x06 \x03(\v2*.page.v1.SectionConfig.FeatureTogglesEntryR\x0efeatureToggles\x12\x14\n" +
-	"\x05order\x18\a \x01(\x05R\x05order\x12\x1f\n" +
-	"\vmodule_type\x18\b \x01(\tR\n" +
-	"moduleType\x1a9\n" +
-	"\vLabelsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
-	"\x13FeatureTogglesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x01\"\xdf\x05\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12!\n" +
+	"\fcontent_type\x18\x04 \x01(\tR\vcontentType\"\xef\x05\n" +
 	"\fModuleConfig\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1a\n" +
-	"\bsubtitle\x18\x03 \x01(\tR\bsubtitle\x12\x1f\n" +
-	"\vmodule_type\x18\x04 \x01(\tR\n" +
+	"\bsubtitle\x18\x03 \x01(\tR\bsubtitle\x12\x14\n" +
+	"\x05order\x18\x04 \x01(\x05R\x05order\x12\x1f\n" +
+	"\vmodule_type\x18\x05 \x01(\tR\n" +
 	"moduleType\x12\x16\n" +
-	"\x06layout\x18\x05 \x01(\tR\x06layout\x12.\n" +
-	"\astyling\x18\x06 \x01(\v2\x14.page.v1.TrayStylingR\astyling\x12G\n" +
-	"\x10content_strategy\x18\a \x01(\v2\x1c.page.v1.TrayContentStrategyR\x0fcontentStrategy\x12)\n" +
-	"\x05trays\x18\b \x03(\v2\x13.page.v1.TrayConfigR\x05trays\x129\n" +
-	"\x06labels\x18\t \x03(\v2!.page.v1.ModuleConfig.LabelsEntryR\x06labels\x12R\n" +
-	"\x0ffeature_toggles\x18\n" +
-	" \x03(\v2).page.v1.ModuleConfig.FeatureTogglesEntryR\x0efeatureToggles\x12\x14\n" +
-	"\x05order\x18\v \x01(\x05R\x05order\x12L\n" +
-	"\rcustom_fields\x18\f \x03(\v2'.page.v1.ModuleConfig.CustomFieldsEntryR\fcustomFields\x1a9\n" +
+	"\x06layout\x18\x06 \x01(\tR\x06layout\x12.\n" +
+	"\astyling\x18\a \x01(\v2\x14.page.v1.TrayStylingR\astyling\x129\n" +
+	"\x06labels\x18\b \x03(\v2!.page.v1.ModuleConfig.LabelsEntryR\x06labels\x12R\n" +
+	"\x0ffeature_toggles\x18\t \x03(\v2).page.v1.ModuleConfig.FeatureTogglesEntryR\x0efeatureToggles\x12L\n" +
+	"\rcustom_fields\x18\n" +
+	" \x03(\v2'.page.v1.ModuleConfig.CustomFieldsEntryR\fcustomFields\x12G\n" +
+	"\x10content_strategy\x18\v \x01(\v2\x1c.page.v1.TrayContentStrategyR\x0fcontentStrategy\x129\n" +
+	"\rcontent_items\x18\f \x03(\v2\x14.page.v1.ContentItemR\fcontentItems\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
@@ -775,22 +818,20 @@ func file_page_v1_tray_proto_rawDescGZIP() []byte {
 }
 
 var file_page_v1_tray_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_page_v1_tray_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_page_v1_tray_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_page_v1_tray_proto_goTypes = []any{
 	(ContentMode)(0),            // 0: page.v1.ContentMode
 	(*ProgrammaticQuery)(nil),   // 1: page.v1.ProgrammaticQuery
 	(*TrayContentStrategy)(nil), // 2: page.v1.TrayContentStrategy
 	(*TrayStyling)(nil),         // 3: page.v1.TrayStyling
 	(*TrayConfig)(nil),          // 4: page.v1.TrayConfig
-	(*SectionConfig)(nil),       // 5: page.v1.SectionConfig
+	(*ContentItem)(nil),         // 5: page.v1.ContentItem
 	(*ModuleConfig)(nil),        // 6: page.v1.ModuleConfig
 	nil,                         // 7: page.v1.TrayConfig.LabelsEntry
 	nil,                         // 8: page.v1.TrayConfig.FeatureTogglesEntry
-	nil,                         // 9: page.v1.SectionConfig.LabelsEntry
-	nil,                         // 10: page.v1.SectionConfig.FeatureTogglesEntry
-	nil,                         // 11: page.v1.ModuleConfig.LabelsEntry
-	nil,                         // 12: page.v1.ModuleConfig.FeatureTogglesEntry
-	nil,                         // 13: page.v1.ModuleConfig.CustomFieldsEntry
+	nil,                         // 9: page.v1.ModuleConfig.LabelsEntry
+	nil,                         // 10: page.v1.ModuleConfig.FeatureTogglesEntry
+	nil,                         // 11: page.v1.ModuleConfig.CustomFieldsEntry
 }
 var file_page_v1_tray_proto_depIdxs = []int32{
 	0,  // 0: page.v1.TrayContentStrategy.mode:type_name -> page.v1.ContentMode
@@ -799,20 +840,17 @@ var file_page_v1_tray_proto_depIdxs = []int32{
 	2,  // 3: page.v1.TrayConfig.content_strategy:type_name -> page.v1.TrayContentStrategy
 	7,  // 4: page.v1.TrayConfig.labels:type_name -> page.v1.TrayConfig.LabelsEntry
 	8,  // 5: page.v1.TrayConfig.feature_toggles:type_name -> page.v1.TrayConfig.FeatureTogglesEntry
-	4,  // 6: page.v1.SectionConfig.trays:type_name -> page.v1.TrayConfig
-	9,  // 7: page.v1.SectionConfig.labels:type_name -> page.v1.SectionConfig.LabelsEntry
-	10, // 8: page.v1.SectionConfig.feature_toggles:type_name -> page.v1.SectionConfig.FeatureTogglesEntry
-	3,  // 9: page.v1.ModuleConfig.styling:type_name -> page.v1.TrayStyling
+	3,  // 6: page.v1.ModuleConfig.styling:type_name -> page.v1.TrayStyling
+	9,  // 7: page.v1.ModuleConfig.labels:type_name -> page.v1.ModuleConfig.LabelsEntry
+	10, // 8: page.v1.ModuleConfig.feature_toggles:type_name -> page.v1.ModuleConfig.FeatureTogglesEntry
+	11, // 9: page.v1.ModuleConfig.custom_fields:type_name -> page.v1.ModuleConfig.CustomFieldsEntry
 	2,  // 10: page.v1.ModuleConfig.content_strategy:type_name -> page.v1.TrayContentStrategy
-	4,  // 11: page.v1.ModuleConfig.trays:type_name -> page.v1.TrayConfig
-	11, // 12: page.v1.ModuleConfig.labels:type_name -> page.v1.ModuleConfig.LabelsEntry
-	12, // 13: page.v1.ModuleConfig.feature_toggles:type_name -> page.v1.ModuleConfig.FeatureTogglesEntry
-	13, // 14: page.v1.ModuleConfig.custom_fields:type_name -> page.v1.ModuleConfig.CustomFieldsEntry
-	15, // [15:15] is the sub-list for method output_type
-	15, // [15:15] is the sub-list for method input_type
-	15, // [15:15] is the sub-list for extension type_name
-	15, // [15:15] is the sub-list for extension extendee
-	0,  // [0:15] is the sub-list for field type_name
+	5,  // 11: page.v1.ModuleConfig.content_items:type_name -> page.v1.ContentItem
+	12, // [12:12] is the sub-list for method output_type
+	12, // [12:12] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_page_v1_tray_proto_init() }
@@ -826,7 +864,7 @@ func file_page_v1_tray_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_page_v1_tray_proto_rawDesc), len(file_page_v1_tray_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   13,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -24,7 +24,7 @@
   "paths": {
     "/api/v1/appcms": {
       "get": {
-        "summary": "── AppCMS Global Settings & Branding ──────────────────────────────────────",
+        "summary": "GetAppCMS retrieves the global AppCMS configuration for a site.",
         "operationId": "PageService_GetAppCMS",
         "responses": {
           "200": {
@@ -49,6 +49,7 @@
         "parameters": [
           {
             "name": "site",
+            "description": "Site/tenant identifier",
             "in": "query",
             "required": false,
             "type": "string"
@@ -67,6 +68,7 @@
         ]
       },
       "put": {
+        "summary": "UpdateAppCMS replaces the global AppCMS configuration for a site.",
         "operationId": "PageService_UpdateAppCMS",
         "responses": {
           "200": {
@@ -91,6 +93,7 @@
         "parameters": [
           {
             "name": "body",
+            "description": "UpdateAppCMSRequest replaces the AppCMS configuration for a site.",
             "in": "body",
             "required": true,
             "schema": {
@@ -113,7 +116,7 @@
     },
     "/api/v1/page": {
       "get": {
-        "summary": "── Page & Template Management ─────────────────────────────────────────────",
+        "summary": "GetPage retrieves the default (home) page for a site.",
         "operationId": "PageService_GetPage",
         "responses": {
           "200": {
@@ -138,6 +141,7 @@
         "parameters": [
           {
             "name": "site",
+            "description": "Site/tenant identifier",
             "in": "query",
             "required": false,
             "type": "string"
@@ -158,6 +162,7 @@
     },
     "/api/v1/pages": {
       "get": {
+        "summary": "ListPages lists all pages or templates for a site.",
         "operationId": "PageService_ListPages",
         "responses": {
           "200": {
@@ -182,12 +187,14 @@
         "parameters": [
           {
             "name": "site",
+            "description": "Site/tenant identifier",
             "in": "query",
             "required": false,
             "type": "string"
           },
           {
             "name": "isTemplate",
+            "description": "Optional filter: true = list templates only; false = list live pages only; omit = list all",
             "in": "query",
             "required": false,
             "type": "boolean"
@@ -206,6 +213,7 @@
         ]
       },
       "post": {
+        "summary": "CreatePage creates a new page or template for a site.",
         "operationId": "PageService_CreatePage",
         "responses": {
           "200": {
@@ -230,6 +238,7 @@
         "parameters": [
           {
             "name": "body",
+            "description": "CreatePageRequest creates a new page or template for a site.",
             "in": "body",
             "required": true,
             "schema": {
@@ -252,6 +261,7 @@
     },
     "/api/v1/pages/{id}": {
       "get": {
+        "summary": "GetPageByID retrieves a specific page or template by its ID.",
         "operationId": "PageService_GetPageByID",
         "responses": {
           "200": {
@@ -276,12 +286,14 @@
         "parameters": [
           {
             "name": "id",
+            "description": "Page unique identifier",
             "in": "path",
             "required": true,
             "type": "string"
           },
           {
             "name": "site",
+            "description": "Site/tenant identifier",
             "in": "query",
             "required": false,
             "type": "string"
@@ -300,6 +312,7 @@
         ]
       },
       "delete": {
+        "summary": "DeletePage removes a page or template by site and ID.",
         "operationId": "PageService_DeletePage",
         "responses": {
           "200": {
@@ -324,12 +337,14 @@
         "parameters": [
           {
             "name": "id",
+            "description": "Page unique identifier",
             "in": "path",
             "required": true,
             "type": "string"
           },
           {
             "name": "site",
+            "description": "Site/tenant identifier",
             "in": "query",
             "required": false,
             "type": "string"
@@ -348,6 +363,7 @@
         ]
       },
       "put": {
+        "summary": "UpdatePage replaces an existing page or template.",
         "operationId": "PageService_UpdatePage",
         "responses": {
           "200": {
@@ -372,6 +388,7 @@
         "parameters": [
           {
             "name": "id",
+            "description": "Page unique identifier",
             "in": "path",
             "required": true,
             "type": "string"
@@ -404,12 +421,15 @@
       "type": "object",
       "properties": {
         "site": {
-          "type": "string"
+          "type": "string",
+          "title": "Site/tenant identifier"
         },
         "page": {
-          "$ref": "#/definitions/v1PageConfig"
+          "$ref": "#/definitions/v1PageConfig",
+          "title": "Updated page payload"
         }
-      }
+      },
+      "description": "UpdatePageRequest replaces an existing page or template."
     },
     "protobufAny": {
       "type": "object",
@@ -443,56 +463,90 @@
       "type": "object",
       "properties": {
         "site": {
-          "type": "string"
+          "type": "string",
+          "title": "Site/tenant identifier"
         },
         "brand": {
-          "$ref": "#/definitions/v1BrandConfig"
+          "$ref": "#/definitions/v1BrandConfig",
+          "title": "Brand assets and identity configuration"
         },
         "theme": {
-          "$ref": "#/definitions/v1ThemeConfig"
+          "$ref": "#/definitions/v1ThemeConfig",
+          "title": "Visual design tokens and CSS overrides"
         },
         "featureToggles": {
           "type": "object",
           "additionalProperties": {
             "type": "boolean"
-          }
+          },
+          "title": "Global feature toggles (e.g. \"enable_live_preview\", \"show_age_gate\")"
         },
         "labels": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
-          }
+          },
+          "title": "Localized UI labels (e.g. \"browse_all_label\", \"login_cta\")"
         },
         "navigation": {
-          "$ref": "#/definitions/v1NavigationConfig"
+          "$ref": "#/definitions/v1NavigationConfig",
+          "title": "Global navigation structure"
         },
         "updatedAt": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "title": "Record last-updated timestamp"
         }
       },
-      "description": "AppCMS holds all global application settings, brand styling, feature toggles, and dynamic labels for a tenant site."
+      "description": "AppCMS holds all global application settings, brand styling, feature toggles,\nand dynamic labels for a tenant site."
     },
     "v1BrandConfig": {
       "type": "object",
       "properties": {
         "brandId": {
-          "type": "string"
+          "type": "string",
+          "title": "Brand unique identifier"
         },
         "brandName": {
-          "type": "string"
+          "type": "string",
+          "title": "Human-readable brand name"
         },
         "logoUrl": {
-          "type": "string"
+          "type": "string",
+          "title": "CDN URL for the primary logo asset"
         },
         "faviconUrl": {
-          "type": "string"
+          "type": "string",
+          "title": "CDN URL for the browser favicon"
         },
         "splashUrl": {
-          "type": "string"
+          "type": "string",
+          "title": "CDN URL for the app loading splash screen"
         }
       },
-      "description": "BrandConfig defines branding assets."
+      "description": "BrandConfig defines branding assets for a tenant site."
+    },
+    "v1ContentItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Unique content identifier"
+        },
+        "title": {
+          "type": "string",
+          "title": "Display title"
+        },
+        "description": {
+          "type": "string",
+          "title": "Short description or subtitle"
+        },
+        "contentType": {
+          "type": "string",
+          "title": "Content type classification (e.g. \"game\", \"image\", \"video\")"
+        }
+      },
+      "description": "ContentItem represents a single content piece within a module (e.g. a game, tile, or card)."
     },
     "v1ContentMode": {
       "type": "string",
@@ -508,20 +562,25 @@
       "type": "object",
       "properties": {
         "site": {
-          "type": "string"
+          "type": "string",
+          "title": "Site/tenant identifier"
         },
         "page": {
-          "$ref": "#/definitions/v1PageConfig"
+          "$ref": "#/definitions/v1PageConfig",
+          "title": "Page payload to persist"
         }
-      }
+      },
+      "description": "CreatePageRequest creates a new page or template for a site."
     },
     "v1DeletePageResponse": {
       "type": "object",
       "properties": {
         "success": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "true if the page was successfully deleted"
         }
-      }
+      },
+      "description": "DeletePageResponse confirms a successful deletion."
     },
     "v1ListPagesResponse": {
       "type": "object",
@@ -531,67 +590,76 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/v1PageConfig"
-          }
+          },
+          "title": "Ordered list of matching pages"
         }
-      }
+      },
+      "description": "ListPagesResponse returns a collection of pages or templates."
     },
     "v1ModuleConfig": {
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
+          "type": "string",
+          "title": "Unique module identifier"
         },
         "title": {
-          "type": "string"
+          "type": "string",
+          "title": "Display title"
         },
         "subtitle": {
-          "type": "string"
+          "type": "string",
+          "title": "Display subtitle"
+        },
+        "order": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Display order within the parent page"
         },
         "moduleType": {
           "type": "string",
-          "title": "e.g. \"VL Masthead\", \"VL Highlight Tray\", \"VL Tray\", \"VL Live Preview Tray\", \"VL Footer\", \"hero\", \"shelf\", \"grid\", \"video_player\""
+          "title": "Module type classification (e.g. \"VL Masthead\", \"VL Highlight Tray\", \"VL Tray\", \"VL Live Preview Tray\", \"VL Footer\")"
         },
         "layout": {
           "type": "string",
-          "title": "\"banner\", \"carousel\", \"grid\", \"full-width\", \"contained\""
+          "title": "Layout format (\"banner\", \"carousel\", \"grid\", \"full-width\", \"contained\")"
         },
         "styling": {
           "$ref": "#/definitions/v1TrayStyling",
-          "title": "CSS / color customization"
-        },
-        "contentStrategy": {
-          "$ref": "#/definitions/v1TrayContentStrategy",
-          "title": "Curated vs Programmatic content"
-        },
-        "trays": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1TrayConfig"
-          },
-          "title": "Optional sub-trays or items"
+          "title": "Brand and module-specific CSS customization"
         },
         "labels": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
-          }
+          },
+          "title": "Localized labels"
         },
         "featureToggles": {
           "type": "object",
           "additionalProperties": {
             "type": "boolean"
-          }
-        },
-        "order": {
-          "type": "integer",
-          "format": "int32"
+          },
+          "title": "Feature toggles"
         },
         "customFields": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
-          }
+          },
+          "title": "Arbitrary extension fields for custom integrations"
+        },
+        "contentStrategy": {
+          "$ref": "#/definitions/v1TrayContentStrategy",
+          "title": "Content population strategy (curated vs programmatic)"
+        },
+        "contentItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1ContentItem"
+          },
+          "title": "Ordered list of content items within this module"
         }
       },
       "description": "ModuleConfig represents a module-wise block in a page mapped to web-app modules."
@@ -600,26 +668,32 @@
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
+          "type": "string",
+          "title": "Unique nav item identifier"
         },
         "label": {
-          "type": "string"
+          "type": "string",
+          "title": "Display label"
         },
         "path": {
-          "type": "string"
+          "type": "string",
+          "title": "Internal path or external URL"
         },
         "icon": {
-          "type": "string"
+          "type": "string",
+          "title": "Optional icon identifier or URL"
         },
         "external": {
-          "type": "boolean"
+          "type": "boolean",
+          "title": "true = opens in a new tab / external target"
         },
         "order": {
           "type": "integer",
-          "format": "int32"
+          "format": "int32",
+          "title": "Display order within the nav group"
         }
       },
-      "description": "NavItem represents a header or footer navigation link."
+      "description": "NavItem represents a single header or footer navigation link."
     },
     "v1NavigationConfig": {
       "type": "object",
@@ -629,66 +703,54 @@
           "items": {
             "type": "object",
             "$ref": "#/definitions/v1NavItem"
-          }
+          },
+          "title": "Ordered list of header navigation links"
         },
         "footerLinks": {
           "type": "array",
           "items": {
             "type": "object",
             "$ref": "#/definitions/v1NavItem"
-          }
+          },
+          "title": "Ordered list of footer navigation links"
         }
       },
-      "description": "NavigationConfig holds global navigation definitions."
+      "description": "NavigationConfig holds global header and footer navigation definitions."
     },
     "v1PageConfig": {
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
+          "type": "string",
+          "title": "Unique page identifier (UUID)"
         },
         "site": {
-          "type": "string"
+          "type": "string",
+          "title": "Dynamic site/tenant key (e.g. retrogames)"
         },
         "title": {
-          "type": "string"
+          "type": "string",
+          "title": "Display title"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "title": "Page description"
         },
         "category": {
           "type": "string",
-          "title": "\"home\", \"landing\", \"catalog\", \"detail\""
+          "title": "Page category (\"home\", \"landing\", \"catalog\", \"detail\")"
         },
         "templateId": {
           "type": "string",
-          "title": "Reference to source template if instantiated"
+          "title": "Reference to the source template this page was instantiated from"
         },
         "status": {
           "type": "string",
-          "title": "\"draft\", \"published\", \"archived\""
+          "title": "Lifecycle status (\"draft\", \"published\", \"archived\")"
         },
         "seo": {
-          "$ref": "#/definitions/v1SEOConfig"
-        },
-        "sections": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1SectionConfig"
-          }
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "isTemplate": {
-          "type": "boolean",
-          "title": "true = template blueprint, false = live site page"
+          "$ref": "#/definitions/v1SEOConfig",
+          "title": "SEO and social graph metadata"
         },
         "modules": {
           "type": "array",
@@ -696,224 +758,159 @@
             "type": "object",
             "$ref": "#/definitions/v1ModuleConfig"
           },
-          "title": "Module-wise layout for web-app mapping"
+          "title": "Ordered list of modules defining the page layout"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Record creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Record last-updated timestamp"
+        },
+        "isTemplate": {
+          "type": "boolean",
+          "title": "true = template blueprint; false = live site page"
         }
       },
-      "description": "PageConfig represents both live pages and reusable template blueprints."
+      "description": "PageConfig represents both live pages and reusable template blueprints.\nTemplates are identified by is_template = true; they share the same entity and collection."
     },
     "v1ProgrammaticQuery": {
       "type": "object",
       "properties": {
         "source": {
           "type": "string",
-          "title": "\"trending\", \"featured\", \"category\", \"console\", \"all\""
+          "title": "Content source strategy (\"trending\", \"featured\", \"category\", \"console\", \"all\")"
         },
         "consoleId": {
           "type": "string",
-          "title": "e.g. \"snes\", \"nes\", \"gba\", \"genesis\", \"arcade\""
+          "title": "Console/platform filter (e.g. \"snes\", \"nes\", \"gba\", \"genesis\", \"arcade\")"
         },
         "genre": {
           "type": "string",
-          "title": "e.g. \"action\", \"platformer\", \"rpg\""
+          "title": "Genre filter (e.g. \"action\", \"platformer\", \"rpg\")"
         },
         "sortBy": {
           "type": "string",
-          "title": "\"popular\", \"newest\", \"rating\", \"alphabetical\""
+          "title": "Sort field (\"popular\", \"newest\", \"rating\", \"alphabetical\")"
         },
         "limit": {
           "type": "integer",
           "format": "int32",
-          "title": "maximum items to retrieve"
+          "title": "Maximum number of items to retrieve"
         },
         "tags": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "title": "filter tags"
+          "title": "Additional filter tags"
         }
       },
-      "description": "ProgrammaticQuery holds rules for dynamically generating tray items."
+      "description": "ProgrammaticQuery holds rules for dynamically generating tray content items."
     },
     "v1SEOConfig": {
       "type": "object",
       "properties": {
         "title": {
-          "type": "string"
+          "type": "string",
+          "title": "Page title for <title> and og:title"
         },
         "description": {
-          "type": "string"
+          "type": "string",
+          "title": "Meta description for search snippets and og:description"
         },
         "keywords": {
-          "type": "string"
+          "type": "string",
+          "title": "Comma-separated keywords for <meta name=\"keywords\">"
         },
         "ogImage": {
-          "type": "string"
+          "type": "string",
+          "title": "Open Graph image URL for social sharing previews"
         },
         "canonical": {
-          "type": "string"
+          "type": "string",
+          "title": "Canonical URL to prevent duplicate-content indexing"
         }
       },
       "description": "SEOConfig defines search engine and social graph tags for pages and templates."
-    },
-    "v1SectionConfig": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "title": {
-          "type": "string"
-        },
-        "layout": {
-          "type": "string",
-          "title": "\"full-width\", \"contained\", \"split\""
-        },
-        "trays": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "$ref": "#/definitions/v1TrayConfig"
-          }
-        },
-        "labels": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "featureToggles": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "boolean"
-          }
-        },
-        "order": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "moduleType": {
-          "type": "string",
-          "title": "e.g. \"VL Masthead\", \"VL Highlight Tray\", \"VL Tray\""
-        }
-      },
-      "description": "SectionConfig groups trays within a layout structure."
     },
     "v1ThemeConfig": {
       "type": "object",
       "properties": {
         "primaryColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Primary brand color (hex or CSS var)"
         },
         "accentColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Accent / call-to-action color"
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Page background color"
         },
         "surfaceColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Card / surface color"
         },
         "textColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Body text color"
         },
         "textMutedColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Muted / secondary text color"
         },
         "borderColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Border color"
         },
         "fontHeading": {
-          "type": "string"
+          "type": "string",
+          "title": "Heading font family"
         },
         "fontBody": {
-          "type": "string"
+          "type": "string",
+          "title": "Body font family"
         },
         "radius": {
-          "type": "string"
+          "type": "string",
+          "title": "Global border-radius token"
         },
         "customCss": {
-          "type": "string"
+          "type": "string",
+          "title": "Raw global CSS overrides"
         },
         "trayOverrides": {
           "type": "object",
           "additionalProperties": {
             "$ref": "#/definitions/v1TrayStyling"
           },
-          "title": "specific styling overrides per tray type"
+          "title": "Per-tray-type styling overrides (keyed by tray type string)"
         }
       },
-      "description": "ThemeConfig defines brand styling tokens and global CSS."
-    },
-    "v1TrayConfig": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "title": {
-          "type": "string"
-        },
-        "subtitle": {
-          "type": "string"
-        },
-        "type": {
-          "type": "string",
-          "title": "\"hero\", \"shelf\", \"grid\", \"spotlight\", \"list\", \"live\""
-        },
-        "layout": {
-          "type": "string",
-          "title": "\"poster\", \"landscape\", \"square\", \"banner\""
-        },
-        "styling": {
-          "$ref": "#/definitions/v1TrayStyling",
-          "title": "customizable colors/css"
-        },
-        "contentStrategy": {
-          "$ref": "#/definitions/v1TrayContentStrategy",
-          "title": "curated vs programmatic"
-        },
-        "labels": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          },
-          "title": "e.g. \"browse_all_label\", \"badge_label\""
-        },
-        "featureToggles": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "boolean"
-          },
-          "title": "e.g. \"show_arrows\", \"show_browse_all\", \"enable_badges\""
-        },
-        "order": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "moduleType": {
-          "type": "string",
-          "title": "e.g. \"VL Masthead\", \"VL Highlight Tray\", \"VL Tray\""
-        }
-      },
-      "description": "TrayConfig represents an individual visual tray layout and its content strategy."
+      "description": "ThemeConfig defines brand styling design tokens and global CSS overrides."
     },
     "v1TrayContentStrategy": {
       "type": "object",
       "properties": {
         "mode": {
-          "$ref": "#/definitions/v1ContentMode"
+          "$ref": "#/definitions/v1ContentMode",
+          "title": "Content population mode"
         },
         "curatedItemIds": {
           "type": "array",
           "items": {
             "type": "string"
           },
-          "title": "IDs of games/media manually chosen in CMS"
+          "title": "IDs of games/media manually selected in CMS"
         },
         "query": {
           "$ref": "#/definitions/v1ProgrammaticQuery",
-          "title": "parameters for automatic generation"
+          "title": "Parameters for automatic content generation"
         }
       },
       "description": "TrayContentStrategy determines how a tray gets its content: curated or programmatically generated."
@@ -922,25 +919,32 @@
       "type": "object",
       "properties": {
         "titleColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Title text color (hex or CSS var)"
         },
         "subtitleColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Subtitle text color (hex or CSS var)"
         },
         "backgroundColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Tray background color"
         },
         "cardAccentColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Card accent color"
         },
         "borderColor": {
-          "type": "string"
+          "type": "string",
+          "title": "Border color"
         },
         "customCss": {
-          "type": "string"
+          "type": "string",
+          "title": "Raw custom CSS overrides"
         },
         "radius": {
-          "type": "string"
+          "type": "string",
+          "title": "Border radius token"
         }
       },
       "description": "TrayStyling controls brand-level and tray-specific CSS alterations."
@@ -949,12 +953,15 @@
       "type": "object",
       "properties": {
         "site": {
-          "type": "string"
+          "type": "string",
+          "title": "Site/tenant identifier"
         },
         "appCms": {
-          "$ref": "#/definitions/v1AppCMS"
+          "$ref": "#/definitions/v1AppCMS",
+          "title": "Updated AppCMS payload"
         }
-      }
+      },
+      "description": "UpdateAppCMSRequest replaces the AppCMS configuration for a site."
     }
   },
   "securityDefinitions": {
