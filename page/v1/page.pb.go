@@ -32,36 +32,39 @@ type PageConfig struct {
 	// Dynamic site/tenant key (e.g. retrogames)
 	// @gotags: `json:"site,omitempty" bson:"site,omitempty"`
 	Site string `protobuf:"bytes,2,opt,name=site,proto3" json:"site,omitempty" bson:"site,omitempty"`
+	// URL route or path of the page (e.g. "/", "/games", "/catalog")
+	// @gotags: `json:"pagePath,omitempty" bson:"pagePath,omitempty"`
+	PagePath string `protobuf:"bytes,3,opt,name=page_path,json=pagePath,proto3" json:"pagePath,omitempty" bson:"pagePath,omitempty"`
 	// Display title
 	// @gotags: `json:"title,omitempty" bson:"title,omitempty"`
-	Title string `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
+	Title string `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty" bson:"title,omitempty"`
 	// Page description
 	// @gotags: `json:"description,omitempty" bson:"description,omitempty"`
-	Description string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty" bson:"description,omitempty"`
+	Description string `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty" bson:"description,omitempty"`
 	// Page category ("home", "landing", "catalog", "detail")
 	// @gotags: `json:"category,omitempty" bson:"category,omitempty"`
-	Category string `protobuf:"bytes,5,opt,name=category,proto3" json:"category,omitempty" bson:"category,omitempty"`
+	Category string `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty" bson:"category,omitempty"`
 	// Reference to the source template this page was instantiated from
 	// @gotags: `json:"templateId,omitempty" bson:"templateId,omitempty"`
-	TemplateId string `protobuf:"bytes,6,opt,name=template_id,json=templateId,proto3" json:"templateId,omitempty" bson:"templateId,omitempty"`
+	TemplateId string `protobuf:"bytes,7,opt,name=template_id,json=templateId,proto3" json:"templateId,omitempty" bson:"templateId,omitempty"`
 	// Lifecycle status ("draft", "published", "archived")
 	// @gotags: `json:"status,omitempty" bson:"status,omitempty"`
-	Status string `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty" bson:"status,omitempty"`
+	Status string `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty" bson:"status,omitempty"`
 	// SEO and social graph metadata
 	// @gotags: `json:"seo,omitempty" bson:"seo,omitempty"`
-	Seo *SEOConfig `protobuf:"bytes,8,opt,name=seo,proto3" json:"seo,omitempty" bson:"seo,omitempty"`
+	Seo *SEOConfig `protobuf:"bytes,9,opt,name=seo,proto3" json:"seo,omitempty" bson:"seo,omitempty"`
 	// Ordered list of modules defining the page layout
 	// @gotags: `json:"modules,omitempty" bson:"modules,omitempty"`
-	Modules []*ModuleConfig `protobuf:"bytes,9,rep,name=modules,proto3" json:"modules,omitempty" bson:"modules,omitempty"`
+	Modules []*ModuleConfig `protobuf:"bytes,10,rep,name=modules,proto3" json:"modules,omitempty" bson:"modules,omitempty"`
 	// Record creation timestamp
 	// @gotags: `json:"createdAt,omitempty" bson:"createdAt,omitempty"`
-	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=created_at,json=createdAt,proto3" json:"createdAt,omitempty" bson:"createdAt,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=created_at,json=createdAt,proto3" json:"createdAt,omitempty" bson:"createdAt,omitempty"`
 	// Record last-updated timestamp
 	// @gotags: `json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
-	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=updated_at,json=updatedAt,proto3" json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=updated_at,json=updatedAt,proto3" json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
 	// true = template blueprint; false = live site page
 	// @gotags: `json:"isTemplate,omitempty" bson:"isTemplate,omitempty"`
-	IsTemplate    bool `protobuf:"varint,12,opt,name=is_template,json=isTemplate,proto3" json:"isTemplate,omitempty" bson:"isTemplate,omitempty"`
+	IsTemplate    bool `protobuf:"varint,13,opt,name=is_template,json=isTemplate,proto3" json:"isTemplate,omitempty" bson:"isTemplate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -106,6 +109,13 @@ func (x *PageConfig) GetId() string {
 func (x *PageConfig) GetSite() string {
 	if x != nil {
 		return x.Site
+	}
+	return ""
+}
+
+func (x *PageConfig) GetPagePath() string {
+	if x != nil {
+		return x.PagePath
 	}
 	return ""
 }
@@ -615,25 +625,26 @@ var File_page_v1_page_proto protoreflect.FileDescriptor
 
 const file_page_v1_page_proto_rawDesc = "" +
 	"\n" +
-	"\x12page/v1/page.proto\x12\apage.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12page/v1/tray.proto\x1a\x11page/v1/seo.proto\"\xab\x03\n" +
+	"\x12page/v1/page.proto\x12\apage.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12page/v1/tray.proto\x1a\x11page/v1/seo.proto\"\xc8\x03\n" +
 	"\n" +
 	"PageConfig\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04site\x18\x02 \x01(\tR\x04site\x12\x14\n" +
-	"\x05title\x18\x03 \x01(\tR\x05title\x12 \n" +
-	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x1a\n" +
-	"\bcategory\x18\x05 \x01(\tR\bcategory\x12\x1f\n" +
-	"\vtemplate_id\x18\x06 \x01(\tR\n" +
+	"\x04site\x18\x02 \x01(\tR\x04site\x12\x1b\n" +
+	"\tpage_path\x18\x03 \x01(\tR\bpagePath\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x05 \x01(\tR\vdescription\x12\x1a\n" +
+	"\bcategory\x18\x06 \x01(\tR\bcategory\x12\x1f\n" +
+	"\vtemplate_id\x18\a \x01(\tR\n" +
 	"templateId\x12\x16\n" +
-	"\x06status\x18\a \x01(\tR\x06status\x12$\n" +
-	"\x03seo\x18\b \x01(\v2\x12.page.v1.SEOConfigR\x03seo\x12/\n" +
-	"\amodules\x18\t \x03(\v2\x15.page.v1.ModuleConfigR\amodules\x129\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12$\n" +
+	"\x03seo\x18\t \x01(\v2\x12.page.v1.SEOConfigR\x03seo\x12/\n" +
+	"\amodules\x18\n" +
+	" \x03(\v2\x15.page.v1.ModuleConfigR\amodules\x129\n" +
 	"\n" +
-	"created_at\x18\n" +
-	" \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"created_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1f\n" +
-	"\vis_template\x18\f \x01(\bR\n" +
+	"updated_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1f\n" +
+	"\vis_template\x18\r \x01(\bR\n" +
 	"isTemplate\"$\n" +
 	"\x0eGetPageRequest\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\"8\n" +

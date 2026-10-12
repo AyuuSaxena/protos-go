@@ -728,6 +728,10 @@
           "type": "string",
           "title": "Dynamic site/tenant key (e.g. retrogames)"
         },
+        "pagePath": {
+          "type": "string",
+          "title": "URL route or path of the page (e.g. \"/\", \"/games\", \"/catalog\")"
+        },
         "title": {
           "type": "string",
           "title": "Display title"
