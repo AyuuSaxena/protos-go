@@ -45,6 +45,12 @@
         },
         "parameters": [
           {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
             "name": "site",
             "in": "query",
             "required": false,
@@ -62,9 +68,7 @@
         ],
         "security": [
           {
-            "BearerAuth": []
-          },
-          {
+            "BearerAuth": [],
             "ApiKeyAuth": []
           }
         ]
@@ -94,6 +98,12 @@
         },
         "parameters": [
           {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
             "name": "site",
             "in": "query",
             "required": false,
@@ -111,9 +121,7 @@
         ],
         "security": [
           {
-            "BearerAuth": []
-          },
-          {
+            "BearerAuth": [],
             "ApiKeyAuth": []
           }
         ]
@@ -144,6 +152,12 @@
           }
         },
         "parameters": [
+          {
+            "name": "refreshToken",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
           {
             "name": "body",
             "in": "body",
@@ -323,6 +337,12 @@
         },
         "parameters": [
           {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
             "name": "body",
             "in": "body",
             "required": true,
@@ -336,9 +356,7 @@
         ],
         "security": [
           {
-            "BearerAuth": []
-          },
-          {
+            "BearerAuth": [],
             "ApiKeyAuth": []
           }
         ]
@@ -420,10 +438,22 @@
         ],
         "security": [
           {
-            "BearerAuth": []
+            "BearerAuth": [],
+            "ApiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "refreshToken",
+            "in": "header",
+            "required": false,
+            "type": "string"
           },
           {
-            "ApiKeyAuth": []
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
           }
         ]
       }
@@ -501,6 +531,12 @@
         },
         "parameters": [
           {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
             "name": "body",
             "in": "body",
             "required": true,
@@ -514,9 +550,7 @@
         ],
         "security": [
           {
-            "BearerAuth": []
-          },
-          {
+            "BearerAuth": [],
             "ApiKeyAuth": []
           }
         ]

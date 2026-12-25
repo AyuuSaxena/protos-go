@@ -44,18 +44,25 @@ type IdentityServiceClient interface {
 	// Signin an identity using OTP or password
 	IdentityLogin(ctx context.Context, in *IdentityAuthRequest, opts ...grpc.CallOption) (*IdentityAuthResponse, error)
 	// Get an identity
+	// @swagger:header Authorization required
 	IdentityGet(ctx context.Context, in *IdentityGetRequest, opts ...grpc.CallOption) (*IdentityGetResponse, error)
 	// Mark identity as inactive
+	// @swagger:header Authorization required
 	IdentityDelete(ctx context.Context, in *IdentityDeleteRequest, opts ...grpc.CallOption) (*IdentityBasicResponse, error)
 	// Verify identity by email and send OTP
 	IdentityVerify(ctx context.Context, in *IdentityVerifyEmailRequest, opts ...grpc.CallOption) (*IdentityBasicResponse, error)
 	// Reset identity password
+	// @swagger:header Authorization required
 	IdentityResetPassword(ctx context.Context, in *IdentityResetPasswordRequest, opts ...grpc.CallOption) (*IdentityAuthResponse, error)
 	// Update identity details
+	// @swagger:header Authorization required
 	IdentityUpdate(ctx context.Context, in *IdentityUpdateRequest, opts ...grpc.CallOption) (*IdentityGetResponse, error)
 	// Get access token from refresh token
+	// @swagger:header refreshToken optional
 	IdentityRefershToken(ctx context.Context, in *IdentityRefreshTokenRequest, opts ...grpc.CallOption) (*IdentityAuthResponse, error)
 	// Sign out an identity and invalidate the access token
+	// @swagger:header Authorization required
+	// @swagger:header refreshToken optional
 	IdentitySignOut(ctx context.Context, in *IdentitySignOutRequest, opts ...grpc.CallOption) (*IdentityBasicResponse, error)
 	// Google authentication protected
 	IdentityGoogleProtected(ctx context.Context, in *IdentityGoogleProtectedRequest, opts ...grpc.CallOption) (*IdentityGoogleProtectedResponse, error)
@@ -202,18 +209,25 @@ type IdentityServiceServer interface {
 	// Signin an identity using OTP or password
 	IdentityLogin(context.Context, *IdentityAuthRequest) (*IdentityAuthResponse, error)
 	// Get an identity
+	// @swagger:header Authorization required
 	IdentityGet(context.Context, *IdentityGetRequest) (*IdentityGetResponse, error)
 	// Mark identity as inactive
+	// @swagger:header Authorization required
 	IdentityDelete(context.Context, *IdentityDeleteRequest) (*IdentityBasicResponse, error)
 	// Verify identity by email and send OTP
 	IdentityVerify(context.Context, *IdentityVerifyEmailRequest) (*IdentityBasicResponse, error)
 	// Reset identity password
+	// @swagger:header Authorization required
 	IdentityResetPassword(context.Context, *IdentityResetPasswordRequest) (*IdentityAuthResponse, error)
 	// Update identity details
+	// @swagger:header Authorization required
 	IdentityUpdate(context.Context, *IdentityUpdateRequest) (*IdentityGetResponse, error)
 	// Get access token from refresh token
+	// @swagger:header refreshToken optional
 	IdentityRefershToken(context.Context, *IdentityRefreshTokenRequest) (*IdentityAuthResponse, error)
 	// Sign out an identity and invalidate the access token
+	// @swagger:header Authorization required
+	// @swagger:header refreshToken optional
 	IdentitySignOut(context.Context, *IdentitySignOutRequest) (*IdentityBasicResponse, error)
 	// Google authentication protected
 	IdentityGoogleProtected(context.Context, *IdentityGoogleProtectedRequest) (*IdentityGoogleProtectedResponse, error)
