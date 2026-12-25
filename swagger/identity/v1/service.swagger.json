@@ -55,12 +55,6 @@
             "in": "query",
             "required": false,
             "type": "string"
-          },
-          {
-            "name": "token",
-            "in": "query",
-            "required": false,
-            "type": "string"
           }
         ],
         "tags": [
@@ -243,20 +237,6 @@
             }
           }
         },
-        "parameters": [
-          {
-            "name": "host",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "isSecured",
-            "in": "query",
-            "required": false,
-            "type": "boolean"
-          }
-        ],
         "tags": [
           "IdentityGoogle"
         ],
@@ -435,14 +415,6 @@
             }
           }
         },
-        "parameters": [
-          {
-            "name": "token",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          }
-        ],
         "tags": [
           "Identity"
         ],

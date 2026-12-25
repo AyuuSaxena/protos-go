@@ -49,10 +49,10 @@ type Identity struct {
 	IsVerified bool `protobuf:"varint,30,opt,name=is_verified,json=isVerified,proto3" json:"isVerified,omitempty" bson:"isVerified,omitempty"`
 	// @gotags: `json:"isActive,omitempty" bson:"isActive,omitempty"`
 	IsActive bool `protobuf:"varint,31,opt,name=is_active,json=isActive,proto3" json:"isActive,omitempty" bson:"isActive,omitempty"`
-	// @gotags: `json:"addedDate,omitempty" bson:"addedDate,omitempty"`
-	AddedAt int64 `protobuf:"varint,32,opt,name=added_at,json=addedAt,proto3" json:"addedDate,omitempty" bson:"addedDate,omitempty"`
-	// @gotags: `json:"updatedDate,omitempty" bson:"updatedDate,omitempty"`
-	UpdatedAt     int64 `protobuf:"varint,33,opt,name=updated_at,json=updatedAt,proto3" json:"updatedDate,omitempty" bson:"updatedDate,omitempty"`
+	// @gotags: `json:"addedAt,omitempty" bson:"addedAt,omitempty"`
+	AddedAt int64 `protobuf:"varint,32,opt,name=added_at,json=addedAt,proto3" json:"addedAt,omitempty" bson:"addedAt,omitempty"`
+	// @gotags: `json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+	UpdatedAt     int64 `protobuf:"varint,33,opt,name=updated_at,json=updatedAt,proto3" json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -710,7 +710,6 @@ type IdentityGetRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Site          string                 `protobuf:"bytes,1,opt,name=site,proto3" json:"site,omitempty"`
 	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	Token         *string                `protobuf:"bytes,3,opt,name=token,proto3,oneof" json:"token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -755,13 +754,6 @@ func (x *IdentityGetRequest) GetSite() string {
 func (x *IdentityGetRequest) GetId() string {
 	if x != nil {
 		return x.Id
-	}
-	return ""
-}
-
-func (x *IdentityGetRequest) GetToken() string {
-	if x != nil && x.Token != nil {
-		return *x.Token
 	}
 	return ""
 }
@@ -1352,8 +1344,9 @@ func (x *IdentityResetPasswordRequest) GetVerifyPassword() string {
 }
 
 type IdentitySignOutRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Token         string                 `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// @swagger:ignore
+	Token         string `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1397,7 +1390,9 @@ func (x *IdentitySignOutRequest) GetToken() string {
 
 type IdentityGoogleProtectedRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Host  *string                `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`
+	// @swagger:ignore
+	Host *string `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`
+	// @swagger:ignore
 	// @gotags: `json:"isSecured,omitempty"`
 	IsSecured     *bool `protobuf:"varint,2,opt,name=is_secured,json=isSecured,proto3,oneof" json:"isSecured,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1651,12 +1646,10 @@ const file_identity_v1_identity_proto_rawDesc = "" +
 	"\x18IdentityOtpVerifyRequest\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12\x10\n" +
-	"\x03otp\x18\x03 \x01(\tR\x03otp\"]\n" +
+	"\x03otp\x18\x03 \x01(\tR\x03otp\">\n" +
 	"\x12IdentityGetRequest\x12\x12\n" +
 	"\x04site\x18\x01 \x01(\tR\x04site\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\x12\x19\n" +
-	"\x05token\x18\x03 \x01(\tH\x00R\x05token\x88\x01\x01B\b\n" +
-	"\x06_token\"\xf9\x04\n" +
+	"\x02id\x18\x02 \x01(\tR\x02idJ\x04\b\x03\x10\x04\"\xf9\x04\n" +
 	"\x15IdentityUpdateRequest\x12\x17\n" +
 	"\x04site\x18\x01 \x01(\tH\x00R\x04site\x88\x01\x01\x12\x13\n" +
 	"\x02id\x18\x02 \x01(\tH\x01R\x02id\x88\x01\x01\x12 \n" +
@@ -1793,7 +1786,6 @@ func file_identity_v1_identity_proto_init() {
 	file_identity_v1_identity_proto_msgTypes[0].OneofWrappers = []any{}
 	file_identity_v1_identity_proto_msgTypes[1].OneofWrappers = []any{}
 	file_identity_v1_identity_proto_msgTypes[2].OneofWrappers = []any{}
-	file_identity_v1_identity_proto_msgTypes[6].OneofWrappers = []any{}
 	file_identity_v1_identity_proto_msgTypes[7].OneofWrappers = []any{}
 	file_identity_v1_identity_proto_msgTypes[8].OneofWrappers = []any{}
 	file_identity_v1_identity_proto_msgTypes[9].OneofWrappers = []any{}
